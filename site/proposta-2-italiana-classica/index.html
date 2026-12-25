@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotidiana Pizzaria Delivery — Italiana Clássica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site/shared/shared-ui.css" />
+  <link rel="stylesheet" href="/site/proposta-2-italiana-classica/style.css" />
+</head>
+<body>
+  <div class="tricolor-ribbon" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="top-utility">
+    <div class="container utility-row">
+      <div id="proposal-switcher"></div>
+      <div id="provisional-pill" class="cot-provisional-badge" hidden></div>
+    </div>
+  </div>
+
+  <header class="classic-header">
+    <div class="container header-grid">
+      <div class="header-links">
+        <a href="#tabela-faixas">Faixas de Preço</a>
+        <a href="#cardapio">Cardápio (47)</a>
+      </div>
+      <a href="#topo" class="logo-center">
+        <img id="brand-logo" src="/fotos/padronizadas/logo-cotidiana.svg?v=2" alt="Cotidiana Pizzaria Delivery" />
+        <span id="logo-provisional-tag" class="cot-provisional-badge" hidden>Logo provisória</span>
+      </a>
+      <div class="header-links header-right">
+        <a href="#bordas">Bordas</a>
+        <button type="button" id="mobile-comanda-trigger" class="comanda-pill-btn">
+          Comanda (<span id="header-cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="editorial-hero">
+      <div class="container hero-split">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">COTIDIANA PIZZARIA DELIVERY</span>
+          <h1>Tradição italiana de família, servida quentinha na sua casa.</h1>
+          <p class="hero-desc">
+            Massa leve, ingredientes selecionados e preços claros por categoria. Escolha seus sabores inteiros ou meio a meio e envie direto para o nosso WhatsApp.
+          </p>
+
+          <div id="tabela-faixas" class="price-summary-strip"></div>
+
+          <div class="hero-cta-row">
+            <a href="#cardapio" class="btn-basil">Escolher sabores</a>
+            <a href="#bordas" class="btn-cream">Ver bordas recheadas</a>
+          </div>
+
+          <div class="store-info-card" id="store-info-card"></div>
+        </div>
+
+        <div class="hero-frame">
+          <div class="arch-photo">
+            <img src="/fotos/padronizadas/hero-italiana-classica.png" alt="Pizza Margherita clássica italiana" />
+          </div>
+          <div class="hero-caption-card">
+            <strong id="hero-promo-label">Promocional (tam. grande)</strong>
+            <span id="hero-promo-price">R$ 36,00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="trattoria-layout">
+      <div class="container workspace-grid">
+        <div class="menu-column">
+          <div class="menu-header-bar">
+            <div>
+              <span class="hero-eyebrow">LA CARTA</span>
+              <h2>Cardápio da Casa</h2>
+            </div>
+            <div class="category-tabs" id="category-tabs"></div>
+          </div>
+
+          <div id="menu-sections" class="menu-sections"></div>
+
+          <section id="bordas" class="bordas-box">
+            <div class="bordas-box-head">
+              <span class="hero-eyebrow">ACOMPANHAMENTO</span>
+              <h3>Bordas Recheadas</h3>
+            </div>
+            <div id="bordas-list" class="bordas-list"></div>
+          </section>
+        </div>
+
+        <aside class="comanda-column" id="comanda-panel" aria-label="Comanda do Pedido">
+          <div class="comanda-card">
+            <div class="tricolor-ribbon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="comanda-head">
+              <div>
+                <span class="hero-eyebrow">SUA COMANDA</span>
+                <h3>Resumo do Pedido</h3>
+              </div>
+              <button type="button" id="close-comanda-mobile" class="comanda-close" aria-label="Fechar comanda">✕</button>
+            </div>
+
+            <div class="comanda-body">
+              <div id="comanda-items" class="comanda-items"></div>
+
+              <div class="comanda-form">
+                <div class="c-field">
+                  <label for="c-nome">Nome</label>
+                  <input id="c-nome" type="text" placeholder="Seu nome completo" />
+                </div>
+                <div class="c-field">
+                  <label for="c-entrega">Tipo de pedido</label>
+                  <select id="c-entrega">
+                    <option value="entrega">Entrega em domicílio</option>
+                    <option value="retirada">Retirada no balcão</option>
+                  </select>
+                </div>
+                <div class="c-field" id="c-endereco-wrap">
+                  <label for="c-endereco">Endereço de entrega</label>
+                  <input id="c-endereco" type="text" placeholder="Rua, número, bairro..." />
+                </div>
+                <div class="c-field">
+                  <label for="c-pagamento">Pagamento</label>
+                  <select id="c-pagamento">
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão na entrega">Cartão na entrega</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                  </select>
+                </div>
+                <div class="c-field">
+                  <label for="c-obs">Observações</label>
+                  <input id="c-obs" type="text" placeholder="Troco, bloco, ponto de ref..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="comanda-foot">
+              <div class="comanda-total">
+                <span>Total estimado</span>
+                <strong id="comanda-total-price">R$ 0,00</strong>
+              </div>
+              <button type="button" id="c-send-wa" class="btn-red btn-full">
+                Enviar Comanda no WhatsApp
+              </button>
+              <p id="c-wa-hint" class="comanda-hint"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="classic-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong id="footer-title">Cotidiana Pizzaria Delivery</strong>
+        <p id="footer-info-line"></p>
+      </div>
+      <div class="footer-actions">
+        <span id="footer-provisional-msg" class="footer-warn"></span>
+        <a href="/site/painel/" class="btn-cream">Abrir Painel Administrativo</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="mobile-sticky-comanda" class="mobile-sticky-comanda" hidden>
+    <div>
+      <span id="m-cart-count">0 itens</span>
+      <strong id="m-cart-total">R$ 0,00</strong>
+    </div>
+    <button type="button" id="m-open-comanda" class="btn-red">Abrir Comanda →</button>
+  </div>
+
+  <script type="module" src="/site/proposta-2-italiana-classica/app.js"></script>
+</body>
+</html>

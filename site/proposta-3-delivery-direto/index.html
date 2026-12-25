@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotidiana Pizzaria Delivery — Delivery Direto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site/shared/shared-ui.css" />
+  <link rel="stylesheet" href="/site/proposta-3-delivery-direto/style.css" />
+</head>
+<body>
+  <div class="app-switcher-bar">
+    <div class="app-container switcher-row">
+      <div id="proposal-switcher"></div>
+      <span id="app-provisional-pill" class="cot-provisional-badge" hidden></span>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="app-container app-header-top">
+      <div class="app-brand">
+        <img id="brand-logo" src="/fotos/padronizadas/logo-cotidiana.svg?v=2" alt="Cotidiana Pizzaria Delivery" />
+        <div>
+          <div class="app-title-row">
+            <h1 id="brand-name">Cotidiana Pizzaria Delivery</h1>
+            <span class="status-dot-pill">Delivery Direto</span>
+          </div>
+          <p class="app-meta" id="app-store-meta"></p>
+        </div>
+      </div>
+
+      <div class="app-quick-stats" id="app-quick-stats"></div>
+    </div>
+
+    <div class="app-sticky-controls">
+      <div class="app-container">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Buscar sabor, nº ou ingrediente..."
+            autocomplete="off"
+          />
+          <button type="button" id="clear-search" class="clear-search-btn" hidden>Limpar</button>
+        </div>
+
+        <div class="chips-scroll" id="category-chips" role="tablist" aria-label="Categorias do cardápio"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="app-container">
+      <div id="search-feedback" class="search-feedback" hidden></div>
+      <div id="app-catalog" class="app-catalog"></div>
+
+      <section id="bordas-section" class="app-bordas-card">
+        <div class="app-cat-head">
+          <h2>Bordas Recheadas</h2>
+          <span class="app-cat-count">Opcional ao montar sua pizza</span>
+        </div>
+        <div id="app-bordas-grid" class="app-bordas-grid"></div>
+      </section>
+
+      <footer class="app-footer">
+        <p id="app-footer-info"></p>
+        <p id="app-footer-aviso" class="app-footer-warn"></p>
+        <a href="/site/painel/" class="app-panel-link">Acessar Painel do Cardápio</a>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Always-visible Sticky Bottom Order Bar -->
+  <div class="always-order-bar" id="always-order-bar">
+    <div class="app-container order-bar-inner">
+      <div class="order-bar-summary">
+        <span class="order-bar-label" id="bar-item-label">Monte seu pedido (0 pizzas)</span>
+        <strong class="order-bar-total" id="bar-total-price">R$ 0,00</strong>
+      </div>
+      <button type="button" id="open-checkout-btn" class="order-bar-cta">
+        <span id="bar-cta-text">Ver Pedido • WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Fast App Checkout Sheet -->
+  <div id="checkout-sheet-backdrop" class="sheet-backdrop" hidden>
+    <div class="checkout-sheet" role="dialog" aria-modal="true" aria-label="Finalizar Pedido">
+      <div class="sheet-head">
+        <div>
+          <span class="sheet-kicker">PEDIDO RÁPIDO</span>
+          <h3>Sua Sacola</h3>
+        </div>
+        <button type="button" id="close-sheet-btn" class="sheet-close" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="sheet-body">
+        <div id="sheet-cart-list" class="sheet-cart-list"></div>
+
+        <div class="sheet-form">
+          <div class="s-field">
+            <label for="s-nome">Nome</label>
+            <input id="s-nome" type="text" placeholder="Quem vai receber?" />
+          </div>
+          <div class="s-row-2">
+            <div class="s-field">
+              <label for="s-entrega">Entrega</label>
+              <select id="s-entrega">
+                <option value="entrega">Delivery</option>
+                <option value="retirada">Retirar no balcão</option>
+              </select>
+            </div>
+            <div class="s-field">
+              <label for="s-pagamento">Pagamento</label>
+              <select id="s-pagamento">
+                <option value="Pix">Pix</option>
+                <option value="Cartão na entrega">Cartão</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </div>
+          </div>
+          <div class="s-field" id="s-endereco-box">
+            <label for="s-endereco">Endereço de entrega</label>
+            <input id="s-endereco" type="text" placeholder="Rua, número, bairro e complemento" />
+          </div>
+          <div class="s-field">
+            <label for="s-obs">Observação geral</label>
+            <input id="s-obs" type="text" placeholder="Troco para quanto, portaria..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <div class="sheet-total-line">
+          <span>Total do pedido</span>
+          <strong id="sheet-total-price">R$ 0,00</strong>
+        </div>
+        <button type="button" id="sheet-send-wa" class="order-bar-cta btn-block">
+          Enviar Pedido para o WhatsApp
+        </button>
+        <p id="sheet-wa-note" class="sheet-wa-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/site/proposta-3-delivery-direto/app.js"></script>
+</body>
+</html>

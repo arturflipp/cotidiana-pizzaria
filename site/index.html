@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotidiana Pizzaria Delivery — Carregando proposta ativa</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #120e0c;
+      color: #f7f1e8;
+    }
+    .box { text-align: center; padding: 24px; }
+    a { color: #e8a849; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <p>Abrindo cardápio da Cotidiana Pizzaria Delivery...</p>
+    <p><a href="/site/proposta-1-forno-escuro/">Ir para o cardápio</a></p>
+  </div>
+  <script type="module">
+    import { loadCardapio, getActiveProposal } from '/site/shared/store.js';
+    const valid = [
+      'proposta-1-forno-escuro',
+      'proposta-2-italiana-classica',
+      'proposta-3-delivery-direto'
+    ];
+    (async () => {
+      try {
+        const { data } = await loadCardapio();
+        const slug = getActiveProposal(data);
+        const target = valid.includes(slug) ? slug : 'proposta-1-forno-escuro';
+        window.location.replace(`/site/${target}/`);
+      } catch {
+        window.location.replace('/site/proposta-1-forno-escuro/');
+      }
+    })();
+  </script>
+</body>
+</html>

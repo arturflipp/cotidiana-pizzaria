@@ -1,0 +1,311 @@
+{
+  "bordas_recheadas": [
+    {
+      "nome": "Catupiry",
+      "preco": 16
+    },
+    {
+      "nome": "Cheddar",
+      "preco": 18
+    },
+    {
+      "nome": "Chocolate",
+      "preco": 22
+    },
+    {
+      "nome": "Brigadeiro",
+      "preco": 22
+    }
+  ],
+  "categorias": [
+    {
+      "itens": [
+        {
+          "codigo": "05",
+          "descricao": "Molho, mussarela, calabresa, com ou sem cebola e orégano",
+          "nome": "Calabresa"
+        },
+        {
+          "codigo": "03",
+          "descricao": "Molho, mussarela, tomate, azeitonas e manjericão",
+          "nome": "Marguerita"
+        },
+        {
+          "codigo": "06",
+          "descricao": "Molho, mussarela, presunto e orégano",
+          "nome": "Presunto"
+        },
+        {
+          "codigo": "16",
+          "descricao": "Molho, mussarela, lombinho canadense, azeitonas e orégano",
+          "nome": "Lombinho"
+        },
+        {
+          "codigo": "29",
+          "descricao": "Mussarela e chocolate ao leite",
+          "nome": "Chocolate"
+        }
+      ],
+      "nome": "Promocional (tam. grande)",
+      "preco": 36
+    },
+    {
+      "itens": [
+        {
+          "codigo": "01",
+          "descricao": "Molho, mussarela, azeitonas e orégano",
+          "nome": "Mussarela"
+        },
+        {
+          "codigo": "02",
+          "descricao": "Molho, alho crocante, mussarela e orégano",
+          "nome": "Alho"
+        },
+        {
+          "codigo": "04",
+          "descricao": "Molho, mussarela, milho e orégano",
+          "nome": "Milho"
+        },
+        {
+          "codigo": "08",
+          "descricao": "Molho, mussarela, tomate, cebola, azeitonas e orégano",
+          "nome": "Tomate"
+        },
+        {
+          "codigo": "09",
+          "descricao": "Molho, mussarela, cebola, presunto, tomate, azeitonas e orégano",
+          "nome": "Napolitana"
+        },
+        {
+          "codigo": "14",
+          "descricao": "Molho, mussarela, calabresa, alho crocante, tomate, cebola e manjericão",
+          "nome": "Calabresa com Alho"
+        },
+        {
+          "codigo": "11",
+          "descricao": "Molho, mussarela, cebola, calabresa, pimenta calabresa e orégano",
+          "nome": "Picante"
+        },
+        {
+          "codigo": "12",
+          "descricao": "Molho, mussarela, frango, azeitonas e orégano",
+          "nome": "Frango"
+        },
+        {
+          "codigo": "37",
+          "descricao": "Molho, mussarela, calabresa, tomate, catupiry e orégano",
+          "nome": "Catubresa"
+        },
+        {
+          "codigo": "17",
+          "descricao": "Mussarela, banana, açúcar e canela",
+          "nome": "Banana"
+        },
+        {
+          "codigo": "18",
+          "descricao": "Mussarela, doce de leite e coco ralado",
+          "nome": "Sonho"
+        },
+        {
+          "codigo": "07",
+          "descricao": "Mussarela, goiabada e creme de leite",
+          "nome": "Romeu e Julieta"
+        }
+      ],
+      "nome": "Tradizionale",
+      "preco": 50
+    },
+    {
+      "itens": [
+        {
+          "codigo": "15",
+          "descricao": "Molho, mussarela, palmito, tomate, azeitonas, cebola e orégano",
+          "nome": "Palmito"
+        },
+        {
+          "codigo": "20",
+          "descricao": "Molho, mussarela, calabresa, ovo, milho, bacon, cebola e orégano",
+          "nome": "Toscana"
+        },
+        {
+          "codigo": "21",
+          "descricao": "Molho, mussarela, frango, milho, azeitonas, catupiry e orégano",
+          "nome": "Frango com Catupiry"
+        },
+        {
+          "codigo": "22",
+          "descricao": "Molho, mussarela, frango, azeitonas, milho, cheddar e orégano",
+          "nome": "Frango com Cheddar"
+        },
+        {
+          "codigo": "23",
+          "descricao": "Molho, mussarela, bacon, milho e orégano",
+          "nome": "Bacon"
+        },
+        {
+          "codigo": "27",
+          "descricao": "Molho, mussarela, atum, cebola e orégano",
+          "nome": "Atum"
+        },
+        {
+          "codigo": "10",
+          "descricao": "Molho, mussarela, presunto, pimentão, cebola, ovo, tomate, azeitona e orégano",
+          "nome": "Portuguesa"
+        },
+        {
+          "codigo": "25",
+          "descricao": "Molho, mussarela, lombinho, azeitona, cheddar e orégano",
+          "nome": "Lombinho Especial"
+        },
+        {
+          "codigo": "38",
+          "descricao": "Molho, mussarela, palmito, tomate, pimentão, cebola, azeitonas, champignon e orégano",
+          "nome": "Vegetariana"
+        },
+        {
+          "codigo": "31",
+          "descricao": "Molho, mussarela, peperoni e orégano (levemente picante)",
+          "nome": "Peperoni"
+        },
+        {
+          "codigo": "13",
+          "descricao": "Molho, mussarela, calabresa, milho, azeitonas, tomate, catupiry e orégano",
+          "nome": "Brasileira"
+        },
+        {
+          "codigo": "28",
+          "descricao": "Mussarela, chocolate ao leite e chocolate branco",
+          "nome": "Chocoduo"
+        },
+        {
+          "codigo": "30",
+          "descricao": "Mussarela, chocolate e coco ralado",
+          "nome": "Prestígio"
+        },
+        {
+          "codigo": "32",
+          "descricao": "Mussarela, banana e chocolate ao leite",
+          "nome": "Banana com Chocolate"
+        }
+      ],
+      "nome": "Speciale",
+      "preco": 60
+    },
+    {
+      "itens": [
+        {
+          "codigo": "26",
+          "descricao": "Mussarela, tomate seco com rúcula ou manjericão e orégano",
+          "nome": "Tomate Seco"
+        },
+        {
+          "codigo": "47",
+          "descricao": "Molho, mussarela, frango desfiado, calabresa, tomate, champignons, cebola, palmito, bacon, provolone e orégano",
+          "nome": "À Moda"
+        },
+        {
+          "codigo": "36",
+          "descricao": "Molho, mussarela, calabresa, tomate, cebola, bacon, manjericão, pimenta calabresa e orégano",
+          "nome": "Mexicana"
+        },
+        {
+          "codigo": "39",
+          "descricao": "Molho, mussarela, catupiry, cheddar, provolone, gorgonzola e orégano",
+          "nome": "Cinco Queijos"
+        },
+        {
+          "codigo": "40",
+          "descricao": "Molho, mussarela, bacon, champignons, palmito, cheddar, azeitonas e orégano",
+          "nome": "Bacon Especial"
+        },
+        {
+          "codigo": "35",
+          "descricao": "Molho, mussarela, frango, bacon, orégano e cheddar ou catupiry",
+          "nome": "Frango com Bacon"
+        },
+        {
+          "codigo": "51",
+          "descricao": "Molho, mussarela, frango desfiado, cream cheese, azeitonas e orégano",
+          "nome": "Frango com Cream Cheese"
+        },
+        {
+          "codigo": "42",
+          "descricao": "Molho, mussarela, carne de sol desfiada, tomate, cebola, catupiry e orégano",
+          "nome": "Carne de Sol"
+        },
+        {
+          "codigo": "41",
+          "descricao": "Molho, mussarela, peito de peru, champignons, bacon e rúcula ou manjericão",
+          "nome": "Romana"
+        },
+        {
+          "codigo": "43",
+          "descricao": "Molho, mussarela, bacon, presunto, tomate, champignons e orégano",
+          "nome": "Paulistana"
+        },
+        {
+          "codigo": "44",
+          "descricao": "Molho, mussarela, lombinho canadense, champignons, bacon, alho crocante, cebola e orégano",
+          "nome": "Nobre"
+        },
+        {
+          "codigo": "45",
+          "descricao": "Molho, mussarela, peito de peru, tomate, cebola, palmito, azeitona e orégano",
+          "nome": "Europeia"
+        },
+        {
+          "codigo": "46",
+          "descricao": "Molho, mussarela, calabresa, bacon, cebola, tomate, milho e orégano",
+          "nome": "Americana"
+        },
+        {
+          "codigo": "48",
+          "descricao": "Molho, mussarela, peito de peru, palmito, bacon, catupiry e orégano",
+          "nome": "Delícia"
+        },
+        {
+          "codigo": "50",
+          "descricao": "Mussarela, chocolate ao leite e chocolate granulado",
+          "nome": "Brigadeiro"
+        },
+        {
+          "codigo": "34",
+          "descricao": "Mussarela, chocolate e bombom sonho de valsa",
+          "nome": "Sonho de Valsa"
+        }
+      ],
+      "nome": "Premium",
+      "preco": 70
+    }
+  ],
+  "fonte": "Imagens do cardápio enviadas por Artur em 25/12/2026 (arquivos WhatsApp_Image_2026-09-24)",
+  "negocio": "Cotidiana Pizzaria Delivery",
+  "loja": {
+    "proposta_ativa": "proposta-1-forno-escuro",
+    "whatsapp": "5561986510306",
+    "whatsapp_exibicao": "(61) 98651-0306",
+    "whatsapp_provisorio": false,
+    "telefone_adicional": "(61) 3042-0804",
+    "endereco": "QSD 01 Lt 07, Taguatinga Sul, Brasília/DF, 72020-010",
+    "endereco_provisorio": false,
+    "horario": "Terça a domingo, 17:00–22:00 • Segunda fechado",
+    "horario_abertura": "17:00",
+    "horario_fechamento": "22:00",
+    "dias_abertos": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horario_provisorio": false,
+    "avaliacao_nota": "5,0",
+    "avaliacao_qtd": 9,
+    "instagram": "@cotidianapizzariadelivery",
+    "logo": "/fotos/padronizadas/logo-cotidiana.svg",
+    "logo_provisoria": false,
+    "aviso_provisorio": ""
+  },
+  "observacoes": "Preço por categoria, não por sabor. Códigos fora de ordem no cardápio original, mantidos como estão. Tamanhos além do promocional grande não informados nas imagens."
+}

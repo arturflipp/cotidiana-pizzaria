@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotidiana Pizzaria Delivery — Forno Escuro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site/shared/shared-ui.css" />
+  <link rel="stylesheet" href="/site/proposta-1-forno-escuro/style.css" />
+</head>
+<body>
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <div id="proposal-switcher"></div>
+      <div id="provisional-banner-pill" class="cot-provisional-badge" hidden></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-wrap">
+        <img id="brand-logo" src="/fotos/padronizadas/logo-cotidiana.svg?v=2" alt="Cotidiana Pizzaria Delivery" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name" id="brand-name">Cotidiana Pizzaria</span>
+          <span class="brand-sub" id="logo-provisional-note" hidden>Logo provisória</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Seções do cardápio">
+        <a href="#promocional">Promocional</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#bordas">Bordas</a>
+      </nav>
+
+      <button type="button" id="open-cart-btn" class="header-cart-btn">
+        <span>Pedido</span>
+        <span class="cart-badge" id="header-cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <img src="/fotos/padronizadas/hero-forno-escuro.png" alt="Pizza artesanal no forno a lenha" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-kicker">FORNO QUENTE • DELIVERY DIRETO</span>
+        <h1>Sabor artesanal saindo direto do forno para a sua mesa.</h1>
+        <p class="hero-lead">
+          47 sabores em 4 faixas de preço transparentes, bordas recheadas e pedido montado em segundos para o WhatsApp da pizzaria.
+        </p>
+        <div class="hero-actions">
+          <a href="#promocional" class="btn-ember">Ver Promocional (<span id="hero-promo-price">R$ 36,00</span>)</a>
+          <a href="#cardapio" class="btn-outline-warm">Explorar 47 sabores</a>
+        </div>
+        <div class="hero-meta-grid" id="hero-store-meta"></div>
+      </div>
+    </section>
+
+    <section id="promocional" class="promo-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">DESTAQUE DA NOITE</span>
+            <h2 id="promo-title">Promocional (tam. grande)</h2>
+          </div>
+          <div class="price-pill-large" id="promo-price-pill">R$ 36,00</div>
+        </div>
+        <div id="promo-grid" class="promo-grid"></div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="menu-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">CARDÁPIO COMPLETO</span>
+            <h2>Escolha por faixa de sabor</h2>
+          </div>
+          <div class="menu-filter-row" id="category-jump-pills"></div>
+        </div>
+
+        <div id="menu-categories" class="menu-categories"></div>
+      </div>
+    </section>
+
+    <section id="bordas" class="bordas-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">TOQUE ESPECIAL</span>
+            <h2>Bordas Recheadas</h2>
+          </div>
+        </div>
+        <div id="bordas-grid" class="bordas-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-negocio">Cotidiana Pizzaria Delivery</strong>
+        <p id="footer-endereco" class="footer-meta"></p>
+        <p id="footer-horario" class="footer-meta"></p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-note" id="footer-aviso"></p>
+        <a href="/site/painel/" class="btn-outline-warm btn-sm">Gerenciar cardápio no Painel</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky cart bar -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
+    <div class="mobile-cart-info">
+      <span id="mobile-cart-count">0 itens</span>
+      <strong id="mobile-cart-total">R$ 0,00</strong>
+    </div>
+    <button type="button" id="mobile-open-cart" class="btn-ember">Finalizar no WhatsApp →</button>
+  </div>
+
+  <!-- Slide-over Order Drawer -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Seu Pedido">
+      <div class="drawer-header">
+        <div>
+          <span class="section-kicker">SEU PEDIDO</span>
+          <h3>Montar e enviar</h3>
+        </div>
+        <button type="button" id="close-cart-btn" class="drawer-close" aria-label="Fechar pedido">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cart-items-list" class="cart-items-list"></div>
+
+        <form id="checkout-form" class="checkout-form">
+          <div class="form-group">
+            <label for="cust-name">Seu nome</label>
+            <input id="cust-name" type="text" placeholder="Ex.: Maria Silva" />
+          </div>
+          <div class="form-group">
+            <label for="cust-delivery-type">Recebimento</label>
+            <select id="cust-delivery-type">
+              <option value="entrega">Entrega (Delivery)</option>
+              <option value="retirada">Retirada no balcão</option>
+            </select>
+          </div>
+          <div class="form-group" id="cust-address-group">
+            <label for="cust-address">Endereço completo</label>
+            <input id="cust-address" type="text" placeholder="Rua, número, bairro e ponto de referência" />
+          </div>
+          <div class="form-group">
+            <label for="cust-payment">Forma de pagamento</label>
+            <select id="cust-payment">
+              <option value="Pix">Pix</option>
+              <option value="Cartão na entrega">Cartão na entrega</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cust-obs">Observações gerais (troco, interfone...)</label>
+            <input id="cust-obs" type="text" placeholder="Opcional" />
+          </div>
+        </form>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-total-row">
+          <span>Total estimado</span>
+          <strong id="drawer-total-price">R$ 0,00</strong>
+        </div>
+        <button type="button" id="send-whatsapp-btn" class="btn-ember btn-full">
+          Enviar Pedido no WhatsApp
+        </button>
+        <p id="drawer-wa-status" class="drawer-wa-status"></p>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="/site/proposta-1-forno-escuro/app.js"></script>
+</body>
+</html>

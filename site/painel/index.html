@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Cardápio — Cotidiana Pizzaria Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site/shared/shared-ui.css" />
+  <link rel="stylesheet" href="/site/painel/style.css" />
+</head>
+<body>
+  <!-- Simple Login Gate -->
+  <main id="login-screen" class="login-screen">
+    <div class="login-card">
+      <img src="/fotos/padronizadas/logo-cotidiana.svg?v=2" alt="Cotidiana Pizzaria Delivery" class="login-logo" />
+      <h1>Painel Cotidiana</h1>
+      <p class="login-sub">Entre para editar preços, sabores, fotos, dados da loja e trocar a proposta ativa.</p>
+
+      <form id="login-form" class="login-form">
+        <div class="p-field">
+          <label for="login-user">Usuário</label>
+          <input id="login-user" type="text" autocomplete="username" placeholder="Digite seu usuário" required />
+        </div>
+        <div class="p-field">
+          <label for="login-pass">Senha</label>
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+        <p id="login-error" class="login-error" hidden>Usuário ou senha inválidos.</p>
+        <button type="submit" class="btn-save btn-block">Entrar no Painel</button>
+      </form>
+
+      <div class="login-links">
+        <a href="/site/proposta-1-forno-escuro/">1. Forno Escuro</a>
+        <a href="/site/proposta-2-italiana-classica/">2. Italiana Clássica</a>
+        <a href="/site/proposta-3-delivery-direto/">3. Delivery Direto</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Dashboard -->
+  <div id="dashboard-screen" hidden>
+    <header class="panel-header">
+      <div class="panel-container header-row">
+        <div class="header-left">
+          <img id="panel-logo-preview" src="/fotos/padronizadas/logo-cotidiana.svg?v=2" alt="Logo" />
+          <div>
+            <h1>Painel do Cardápio — Cotidiana</h1>
+            <div class="status-row">
+              <span id="persistence-badge" class="mode-badge">Verificando modo...</span>
+              <span id="last-saved-label" class="saved-label"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btn-export-json" class="btn-outline">Exportar JSON</button>
+          <label class="btn-outline upload-label">
+            Importar JSON
+            <input id="input-import-json" type="file" accept="application/json" hidden />
+          </label>
+          <button type="button" id="btn-save-all" class="btn-save">Salvar alterações</button>
+          <button type="button" id="btn-logout" class="btn-ghost">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="panel-container panel-main">
+      <!-- 1. Proposal Switcher -->
+      <section class="panel-card">
+        <div class="card-head">
+          <div>
+            <h2>1. Proposta de Design Ativa</h2>
+            <p>Troque o modelo visual exibido na raiz do site (<code>/</code>) com 1 clique ou abra qualquer proposta para comparar.</p>
+          </div>
+        </div>
+        <div id="proposals-grid" class="proposals-grid"></div>
+      </section>
+
+      <!-- 2. Store Settings -->
+      <section class="panel-card">
+        <div class="card-head">
+          <div>
+            <h2>2. Dados da Loja (WhatsApp, Endereço, Horário, Google e Redes)</h2>
+            <p>Dados oficiais da ficha do Google carregados e editáveis a qualquer momento.</p>
+          </div>
+        </div>
+
+        <div class="store-form-grid">
+          <div class="p-field">
+            <label for="loja-whatsapp">WhatsApp de pedidos (DDI+DDD+número, ex.: 5561986510306)</label>
+            <input id="loja-whatsapp" type="text" placeholder="Ex.: 5561986510306" />
+            <label class="check-row">
+              <input id="loja-whatsapp-prov" type="checkbox" />
+              <span>Marcar WhatsApp como provisório</span>
+            </label>
+          </div>
+
+          <div class="p-field">
+            <label for="loja-whatsapp-exibicao">WhatsApp exibição no site</label>
+            <input id="loja-whatsapp-exibicao" type="text" placeholder="Ex.: (61) 98651-0306" />
+          </div>
+
+          <div class="p-field">
+            <label for="loja-telefone-adicional">Telefone adicional</label>
+            <input id="loja-telefone-adicional" type="text" placeholder="Ex.: (61) 3042-0804" />
+          </div>
+
+          <div class="p-field">
+            <label for="loja-instagram">Instagram</label>
+            <input id="loja-instagram" type="text" placeholder="Ex.: @cotidianapizzariadelivery" />
+          </div>
+
+          <div class="p-field">
+            <label for="loja-endereco">Endereço completo</label>
+            <input id="loja-endereco" type="text" />
+            <label class="check-row">
+              <input id="loja-endereco-prov" type="checkbox" />
+              <span>Endereço provisório</span>
+            </label>
+          </div>
+
+          <div class="p-field">
+            <label for="loja-horario">Horário (texto exibido)</label>
+            <input id="loja-horario" type="text" />
+            <label class="check-row">
+              <input id="loja-horario-prov" type="checkbox" />
+              <span>Horário provisório</span>
+            </label>
+          </div>
+
+          <div class="p-field">
+            <label>Horário automático (indicador Aberto / Fechado)</label>
+            <div class="inline-time-row">
+              <input id="loja-abertura" type="time" aria-label="Horário de abertura" />
+              <span>às</span>
+              <input id="loja-fechamento" type="time" aria-label="Horário de fechamento" />
+            </div>
+            <div id="loja-dias-abertos" class="days-row"></div>
+          </div>
+
+          <div class="p-field">
+            <label>Avaliação Google (prova social)</label>
+            <div class="inline-time-row">
+              <input id="loja-nota" type="text" placeholder="5,0" aria-label="Nota Google" />
+              <input id="loja-qtd-avaliacoes" type="number" min="0" placeholder="9" aria-label="Quantidade de avaliações" />
+            </div>
+          </div>
+
+          <div class="p-field">
+            <label for="loja-logo">Logo (caminho ou URL)</label>
+            <div class="inline-upload">
+              <input id="loja-logo" type="text" />
+              <label class="btn-outline upload-label">
+                Enviar logo
+                <input id="loja-logo-file" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+            <label class="check-row">
+              <input id="loja-logo-prov" type="checkbox" />
+              <span>Logo provisória</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Prices by Faixa & Bordas -->
+      <section class="panel-card">
+        <div class="card-head">
+          <div>
+            <h2>3. Preços por Faixa e Bordas Recheadas</h2>
+            <p>Alterar o preço de uma faixa atualiza todos os sabores dela nas 3 propostas automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="faixas-bordas-grid">
+          <div>
+            <h3>Faixas de Preço (4 categorias)</h3>
+            <div id="faixas-editor" class="mini-editor-list"></div>
+          </div>
+          <div>
+            <h3>Bordas Recheadas</h3>
+            <div id="bordas-editor" class="mini-editor-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Menu Items (47 flavors) -->
+      <section class="panel-card">
+        <div class="card-head items-head">
+          <div>
+            <h2>4. Sabores do Cardápio (<span id="items-total-count">0</span>)</h2>
+            <p>Edite nome, descrição, categoria, foto ou disponibilidade (em falta / disponível).</p>
+          </div>
+          <button type="button" id="btn-add-item" class="btn-outline">+ Adicionar sabor</button>
+        </div>
+
+        <div class="items-toolbar">
+          <input id="panel-search" type="search" placeholder="Filtrar por código, nome ou ingrediente..." />
+          <select id="panel-cat-filter">
+            <option value="all">Todas as categorias</option>
+          </select>
+        </div>
+
+        <div id="items-editor-list" class="items-editor-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="/site/painel/app.js"></script>
+</body>
+</html>
