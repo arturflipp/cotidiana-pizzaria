@@ -2,6 +2,7 @@ import { store } from '../data/menu.js'
 import { formatBRL } from './format.js'
 
 export const PAYMENT_OPTIONS = ['Pix', 'Cartão na entrega', 'Dinheiro']
+export const DELIVERY_FEE_NOTICE = '+ taxa de entrega, valor a consultar'
 
 let nextItemId = 0
 
@@ -48,7 +49,8 @@ export function createComboCartItem({ combo, pizzas, id }) {
     unitPrice: roundCurrency(combo.precoAtual),
     pizzas: pizzas.map((pizza) => ({
       firstFlavor: summarizeFlavor(pizza.first),
-      secondFlavor: pizza.second ? summarizeFlavor(pizza.second) : null
+      secondFlavor: pizza.second ? summarizeFlavor(pizza.second) : null,
+      obs: String(pizza.obs || '').trim()
     })),
     drink: combo.drink || null,
     bordaIncluida: combo.bordaIncluida || null,
@@ -94,6 +96,9 @@ export function buildOrderMessage(cart, customer) {
       lines.push(`${index + 1}. ${item.qty}x ${item.comboNome} — ${formatBRL(itemTotal(item))}`)
       item.pizzas.forEach((pizza, pizzaIndex) => {
         lines.push(`   • Pizza ${pizzaIndex + 1}: ${pizzaSelectionLabel(pizza)}`)
+        if (pizza.obs?.trim()) {
+          lines.push(`   • Obs. Pizza ${pizzaIndex + 1}: ${pizza.obs.trim()}`)
+        }
       })
       if (item.bordaIncluida) {
         lines.push(`   • Borda: ${item.bordaIncluida} (incluída)`)
@@ -118,7 +123,11 @@ export function buildOrderMessage(cart, customer) {
     }
   })
 
-  lines.push('', `*Total:* ${formatBRL(cartTotal(cart))}`, '')
+  lines.push('', `*Total:* ${formatBRL(cartTotal(cart))}`)
+  if (customer.tipoEntrega !== 'retirada') {
+    lines.push(DELIVERY_FEE_NOTICE)
+  }
+  lines.push('')
   lines.push(`*Cliente:* ${customer.nome.trim()}`)
 
   if (customer.tipoEntrega === 'retirada') {

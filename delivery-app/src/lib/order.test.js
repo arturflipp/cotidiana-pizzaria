@@ -98,6 +98,32 @@ describe('itens de combo', () => {
     expect(familia).toMatchObject({ bordaIncluida: 'Catupiry', unitPrice: 139.9 })
   })
 
+  it('preserva a observação individual de cada pizza do combo e envia na mensagem', () => {
+    const item = createComboCartItem({
+      id: 'obs',
+      combo: combos[2],
+      pizzas: [
+        { first: calabresa, second: null, obs: '  sem cebola  ' },
+        { first: mussarela, second: palmito, obs: 'bem assada' }
+      ]
+    })
+    const message = normalize(
+      buildOrderMessage([item], {
+        nome: 'Ana',
+        tipoEntrega: 'retirada',
+        endereco: '',
+        pagamento: 'Pix'
+      })
+    )
+
+    expect(item.pizzas[0].obs).toBe('sem cebola')
+    expect(item.pizzas[1].obs).toBe('bem assada')
+    expect(message).toContain('   • Pizza 1: Calabresa (inteira)\n   • Obs. Pizza 1: sem cebola')
+    expect(message).toContain(
+      '   • Pizza 2: Meio a meio: Mussarela + Palmito\n   • Obs. Pizza 2: bem assada'
+    )
+  })
+
   it('detalha combo com refrigerante, borda e sabores na mensagem', () => {
     const message = normalize(
       buildOrderMessage([{ ...casal, qty: 2 }, familia], {
@@ -147,7 +173,7 @@ describe('mensagem e link do WhatsApp', () => {
     expect(message).toContain('Borda: Catupiry (+R$ 16,00)')
     expect(message).toContain('Obs.: bem assada')
     expect(message).toContain('1x Calabresa')
-    expect(message).toContain('*Total:* R$ 107,00')
+    expect(message).toContain('*Total:* R$ 107,00\n+ taxa de entrega, valor a consultar')
     expect(message).toContain('*Cliente:* Ana')
     expect(message).toContain('*Entrega:* Entrega')
     expect(message).toContain('*Endereço:* Rua das Flores, 10')
@@ -168,6 +194,7 @@ describe('mensagem e link do WhatsApp', () => {
 
     expect(message).toContain('2x Calabresa')
     expect(message).toContain('*Total:* R$ 72,00')
+    expect(message).not.toContain('taxa de entrega')
     expect(message).toContain('*Entrega:* Retirada no balcão')
     expect(message).not.toContain('*Endereço:*')
     expect(message).toContain('*Pagamento:* Dinheiro')

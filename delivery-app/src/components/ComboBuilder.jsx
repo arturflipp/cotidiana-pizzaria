@@ -13,7 +13,10 @@ const normalizeText = (value) =>
 
 const categoryTabs = navCategories.filter((category) => category.kind !== 'filter')
 
-const blankSelection = () => ({ mode: 'whole', first: null, second: null })
+const inputClass =
+  'min-h-11 w-full rounded-xl border-0 bg-cream px-3 py-2.5 text-sm text-charcoal ring-1 ring-charcoal/15 placeholder:text-secondary/70 focus:outline-none focus:ring-2 focus:ring-tomato'
+
+const blankSelection = () => ({ mode: 'whole', first: null, second: null, obs: '' })
 const isComplete = (selection) =>
   Boolean(selection.first && (selection.mode === 'whole' || selection.second))
 
@@ -98,7 +101,8 @@ export default function ComboBuilder({ combo, onClose, onConfirm }) {
       onConfirm?.(
         selections.map((item) => ({
           first: item.first,
-          second: item.mode === 'half' ? item.second : null
+          second: item.mode === 'half' ? item.second : null,
+          obs: item.obs.trim()
         }))
       )
       return
@@ -261,6 +265,22 @@ export default function ComboBuilder({ combo, onClose, onConfirm }) {
               </p>
             </div>
           )}
+
+          <label className="mt-4 grid gap-1.5">
+            <span className="text-xs font-semibold text-secondary">
+              {`Observação da Pizza ${activePizzaIndex + 1} (opcional)`}
+            </span>
+            <input
+              type="text"
+              aria-label={`Observação da Pizza ${activePizzaIndex + 1}`}
+              placeholder="Ex.: sem cebola, bem assada"
+              value={selection.obs}
+              onChange={(event) =>
+                updateActiveSelection((previous) => ({ ...previous, obs: event.target.value }))
+              }
+              className={inputClass}
+            />
+          </label>
         </div>
 
         <div className="mt-4 flex min-h-12 items-center gap-2 rounded-full bg-cheese px-4 ring-1 ring-charcoal/15 focus-within:ring-2 focus-within:ring-tomato">

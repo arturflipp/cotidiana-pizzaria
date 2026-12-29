@@ -78,7 +78,7 @@ describe('pedido pelo cardápio', () => {
     expect(message).toContain('2x Calabresa')
     expect(message).toContain('Borda: Catupiry (+R$ 16,00)')
     expect(message).toContain('Obs.: Sem cebola')
-    expect(message).toContain('*Total:* R$ 104,00')
+    expect(message).toContain('*Total:* R$ 104,00\n+ taxa de entrega, valor a consultar')
     expect(message).toContain('*Cliente:* Ana')
     expect(message).toContain('*Endereço:* Rua das Flores, 10')
     expect(message).toContain('*Pagamento:* Cartão na entrega')
@@ -192,6 +192,55 @@ describe('pedido pelo cardápio', () => {
       within(order).getByRole('button', { name: 'Aumentar quantidade de Combo Casal' })
     )
     expect(normalize(order.textContent)).toContain('R$ 109,80')
+  })
+
+  it('mostra a taxa de entrega a consultar e oculta na retirada', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(within(cardFor('Calabresa')).getByRole('button', { name: /pedir inteira/i }))
+    await user.click(screen.getByRole('button', { name: /ver pedido/i }))
+
+    const dialog = screen.getByRole('dialog', { name: 'Seu pedido' })
+    expect(within(dialog).getByText('+ taxa de entrega, valor a consultar')).toBeInTheDocument()
+
+    await user.click(within(dialog).getByLabelText('Retirada'))
+    expect(
+      within(dialog).queryByText('+ taxa de entrega, valor a consultar')
+    ).not.toBeInTheDocument()
+
+    await user.click(within(dialog).getByLabelText('Entrega'))
+    expect(within(dialog).getByText('+ taxa de entrega, valor a consultar')).toBeInTheDocument()
+  })
+
+  it('leva a observação de cada pizza do combo do montador para o pedido', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Pedir combo: Combo Família' }))
+    const builder = screen.getByRole('dialog', { name: 'Combo Família' })
+    await user.click(within(builder).getByRole('button', { name: 'Calabresa' }))
+    await user.type(within(builder).getByLabelText('Observação da Pizza 1'), 'Sem cebola')
+    await user.click(within(builder).getByRole('button', { name: 'Escolher Pizza 2' }))
+    await user.click(within(builder).getByRole('button', { name: 'Mussarela' }))
+    await user.type(within(builder).getByLabelText('Observação da Pizza 2'), 'Bem assada')
+    await user.click(within(builder).getByRole('button', { name: 'Adicionar combo ao pedido' }))
+
+    await user.click(screen.getByRole('button', { name: /ver pedido/i }))
+    const order = screen.getByRole('dialog', { name: 'Seu pedido' })
+    const pizza1 = within(order).getByLabelText('Observação da Pizza 1 de Combo Família')
+    const pizza2 = within(order).getByLabelText('Observação da Pizza 2 de Combo Família')
+
+    expect(pizza1).toHaveValue('Sem cebola')
+    expect(pizza2).toHaveValue('Bem assada')
+
+    await user.clear(pizza1)
+    await user.type(pizza1, 'Pouca cebola')
+    await user.clear(pizza2)
+    await user.type(pizza2, 'Sem orégano')
+
+    expect(pizza1).toHaveValue('Pouca cebola')
+    expect(pizza2).toHaveValue('Sem orégano')
   })
 
   it('pede Combo Família com duas pizzas, borda e refrigerante', async () => {

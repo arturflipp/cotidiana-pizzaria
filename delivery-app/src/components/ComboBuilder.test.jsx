@@ -72,6 +72,24 @@ describe('ComboBuilder', () => {
     expect(pizzas[0].second).toBeNull()
   })
 
+  it('registra uma observação para cada pizza do combo', async () => {
+    const user = userEvent.setup()
+    const onConfirm = vi.fn()
+    render(<ComboBuilder combo={combos[2]} onClose={vi.fn()} onConfirm={onConfirm} />)
+
+    const dialog = screen.getByRole('dialog', { name: 'Combo Família' })
+    await user.click(within(dialog).getByRole('button', { name: 'Calabresa' }))
+    await user.type(within(dialog).getByLabelText('Observação da Pizza 1'), 'Sem cebola')
+    await user.click(within(dialog).getByRole('button', { name: 'Escolher Pizza 2' }))
+    await user.click(within(dialog).getByRole('button', { name: 'Mussarela' }))
+    await user.type(within(dialog).getByLabelText('Observação da Pizza 2'), 'Bem assada')
+    await user.click(within(dialog).getByRole('button', { name: 'Adicionar combo ao pedido' }))
+
+    const [pizzas] = onConfirm.mock.calls[0]
+    expect(pizzas[0].obs).toBe('Sem cebola')
+    expect(pizzas[1].obs).toBe('Bem assada')
+  })
+
   it('monta o Combo Família com duas pizzas e só libera quando as duas estão completas', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()

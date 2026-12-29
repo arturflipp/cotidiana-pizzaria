@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { borders, store } from '../data/menu.js'
 import { formatBRL } from '../lib/format.js'
 import {
+  DELIVERY_FEE_NOTICE,
   PAYMENT_OPTIONS,
   buildOrderMessage,
   buildWhatsAppUrl,
@@ -138,11 +139,32 @@ export default function OrderDrawer({ cart, onClose, onChangeQty, onRemove, onUp
                         <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-tomato-deep">
                           Itens inclusos
                         </p>
-                        <ul className="mt-2 space-y-1.5 text-sm text-charcoal">
+                        <ul className="mt-2 space-y-3 text-sm text-charcoal">
                           {item.pizzas.map((pizza, index) => (
-                            <li key={index} className="flex flex-wrap gap-x-1.5 leading-snug">
-                              <span className="font-semibold">Pizza {index + 1}</span>
-                              <span className="text-secondary">{pizzaSelectionLabel(pizza)}</span>
+                            <li key={index}>
+                              <div className="flex flex-wrap gap-x-1.5 leading-snug">
+                                <span className="font-semibold">Pizza {index + 1}</span>
+                                <span className="text-secondary">{pizzaSelectionLabel(pizza)}</span>
+                              </div>
+                              <label className="mt-2 grid gap-1 text-xs font-semibold text-secondary">
+                                <span>{`Observação da Pizza ${index + 1}`}</span>
+                                <input
+                                  type="text"
+                                  aria-label={`Observação da Pizza ${index + 1} de ${item.comboNome}`}
+                                  placeholder="Ex.: sem cebola, bem assada"
+                                  value={pizza.obs || ''}
+                                  onChange={(event) =>
+                                    onUpdateItem(item.id, {
+                                      pizzas: item.pizzas.map((pizzaItem, pizzaIndex) =>
+                                        pizzaIndex === index
+                                          ? { ...pizzaItem, obs: event.target.value }
+                                          : pizzaItem
+                                      )
+                                    })
+                                  }
+                                  className={inputClass}
+                                />
+                              </label>
                             </li>
                           ))}
                         </ul>
@@ -180,7 +202,7 @@ export default function OrderDrawer({ cart, onClose, onChangeQty, onRemove, onUp
                         </label>
 
                         <label className="grid gap-1.5 text-xs font-semibold text-secondary">
-                          <span>Observação</span>
+                          <span>Observação da pizza</span>
                           <input
                             type="text"
                             aria-label={`Observação de ${label}`}
@@ -375,11 +397,18 @@ export default function OrderDrawer({ cart, onClose, onChangeQty, onRemove, onUp
           </div>
 
           <div className="border-t border-charcoal/10 bg-cheese/95 px-4 py-4 sm:px-6 sm:py-5">
-            <div className="mb-3 flex items-center justify-between gap-4">
-              <span className="text-sm font-semibold text-secondary">Total</span>
-              <strong className="font-display text-2xl font-extrabold tracking-[-0.03em] text-charcoal">
-                {formatBRL(cartTotal(cart))}
-              </strong>
+            <div className="mb-3">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-sm font-semibold text-secondary">Total</span>
+                <strong className="font-display text-2xl font-extrabold tracking-[-0.03em] text-charcoal">
+                  {formatBRL(cartTotal(cart))}
+                </strong>
+              </div>
+              {customer.tipoEntrega === 'entrega' && (
+                <p className="mt-1 text-right text-xs font-semibold text-secondary">
+                  {DELIVERY_FEE_NOTICE}
+                </p>
+              )}
             </div>
             <button
               type="submit"
