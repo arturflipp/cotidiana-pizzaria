@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f8f6;
+  --color-cheese: #ffffff;
+  --color-charcoal: #111111;
+  --color-tomato: #e11d14;
+  --color-tomato-deep: #b9140e;
+  --color-fire: #009a3d;
+  --color-basil: #009a3d;
+  --color-basil-deep: #007a2f;
+  --color-basil-soft: #e6f4ea;
+  --color-secondary: #5f6661;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+}
