@@ -66,9 +66,9 @@ function mockAnimationFrames() {
   }
 }
 
-const touch = (clientX, clientY = 20) => ({
+const mouse = (clientX, clientY = 20) => ({
   pointerId: 5,
-  pointerType: 'touch',
+  pointerType: 'mouse',
   clientX,
   clientY,
   button: 0
@@ -115,7 +115,7 @@ describe('ComboCarousel', () => {
     )
   })
 
-  it('permite arrastar os combos com o toque', () => {
+  it('deixa o toque livre para o scroll nativo sem travar o carrossel', () => {
     render(<ComboCarousel />)
     const list = screen.getByRole('list', { name: 'Combos e destaques' })
     let scrollLeft = 0
@@ -126,7 +126,7 @@ describe('ComboCarousel', () => {
         scrollLeft = value
       }
     })
-    list.scrollTo = vi.fn()
+    list.setPointerCapture = vi.fn()
 
     fireEvent.pointerDown(list, {
       pointerId: 1,
@@ -142,14 +142,20 @@ describe('ComboCarousel', () => {
       clientY: 20
     })
 
-    expect(scrollLeft).toBe(100)
+    expect(list.setPointerCapture).not.toHaveBeenCalled()
+    expect(scrollLeft).toBe(0)
+    expect(list).toHaveClass('touch-auto', 'snap-x', 'snap-mandatory')
+  })
 
-    fireEvent.pointerUp(list, {
-      pointerId: 1,
-      pointerType: 'touch',
-      clientX: 150,
-      clientY: 20
-    })
+  it('permite arrastar os combos com o mouse no desktop', () => {
+    render(<ComboCarousel />)
+    const list = screen.getByRole('list', { name: 'Combos e destaques' })
+    const { getScrollLeft } = setupCarouselGeometry(list)
+
+    fireEvent.pointerDown(list, mouse(250))
+    fireEvent.pointerMove(list, mouse(150))
+
+    expect(getScrollLeft()).toBe(100)
   })
 
   it('volta para o combo atual quando o arraste é curto', async () => {
@@ -158,13 +164,13 @@ describe('ComboCarousel', () => {
     const { getScrollLeft } = setupCarouselGeometry(list)
     const frames = mockAnimationFrames()
 
-    fireEvent.pointerDown(list, touch(250))
-    fireEvent.pointerMove(list, touch(200))
-    fireEvent.pointerMove(list, touch(190))
+    fireEvent.pointerDown(list, mouse(250))
+    fireEvent.pointerMove(list, mouse(200))
+    fireEvent.pointerMove(list, mouse(190))
     expect(getScrollLeft()).toBe(60)
 
     await new Promise((resolve) => setTimeout(resolve, 120))
-    fireEvent.pointerUp(list, touch(190))
+    fireEvent.pointerUp(list, mouse(190))
     frames.flush()
 
     expect(getScrollLeft()).toBe(0)
@@ -176,12 +182,12 @@ describe('ComboCarousel', () => {
     const { getScrollLeft } = setupCarouselGeometry(list)
     const frames = mockAnimationFrames()
 
-    fireEvent.pointerDown(list, touch(350))
-    fireEvent.pointerMove(list, touch(0))
+    fireEvent.pointerDown(list, mouse(350))
+    fireEvent.pointerMove(list, mouse(0))
     expect(getScrollLeft()).toBe(350)
 
     await new Promise((resolve) => setTimeout(resolve, 120))
-    fireEvent.pointerUp(list, touch(0))
+    fireEvent.pointerUp(list, mouse(0))
     frames.flush()
 
     expect(getScrollLeft()).toBeCloseTo(339.5, 1)

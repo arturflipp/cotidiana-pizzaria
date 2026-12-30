@@ -104,8 +104,7 @@ export default function ComboCarousel({ onOrderCombo }) {
   }
 
   const handlePointerDown = (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
-    if (dragState.current?.locked) return
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
     const list = listRef.current
     if (!list) return
     stopAnimation()
@@ -237,7 +236,7 @@ export default function ComboCarousel({ onOrderCombo }) {
         onPointerCancel={handlePointerCancel}
         onClickCapture={handleClickCapture}
         className={cn(
-          '-mx-4 flex touch-pan-y snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 pt-1 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0',
+          '-mx-4 flex touch-auto snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 pt-1 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0',
           dragging ? 'cursor-grabbing' : 'cursor-grab'
         )}
       >
