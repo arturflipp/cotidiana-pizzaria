@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, Plus } from 'lucide-react'
+import { ArrowDown, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { offers } from '../data/menu.js'
 import { formatBRL } from '../lib/format.js'
@@ -14,13 +14,21 @@ export default function Hero({ onAddWhole }) {
   const [introDone, setIntroDone] = useState(false)
   const activeOffer = offers[activeIndex]
 
+  const goPrev = () => {
+    setActiveIndex((index) => (index - 1 + offers.length) % offers.length)
+  }
+
+  const goNext = () => {
+    setActiveIndex((index) => (index + 1) % offers.length)
+  }
+
   useEffect(() => {
     if (prefersReducedMotion || paused) return undefined
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % offers.length)
     }, SLIDE_INTERVAL)
     return () => window.clearInterval(timer)
-  }, [prefersReducedMotion, paused])
+  }, [prefersReducedMotion, paused, activeIndex])
 
   return (
     <section className="grid items-center gap-8 pb-10 pt-2 sm:gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-16 lg:pt-8">
@@ -107,20 +115,46 @@ export default function Hero({ onAddWhole }) {
                 />
               </motion.div>
             </AnimatePresence>
-            <span
-              aria-hidden="true"
-              className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-cheese/85 px-2 py-1.5 shadow-sm ring-1 ring-charcoal/10 backdrop-blur-sm sm:right-6 sm:top-6"
+            <button
+              type="button"
+              aria-label="Pizza anterior"
+              onClick={goPrev}
+              className="absolute left-2.5 top-[38%] z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-cheese/90 text-charcoal shadow-md ring-1 ring-charcoal/10 backdrop-blur-sm transition hover:bg-cheese focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato sm:left-4"
+            >
+              <ChevronLeft aria-hidden="true" className="size-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Próxima pizza"
+              onClick={goNext}
+              className="absolute right-2.5 top-[38%] z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-cheese/90 text-charcoal shadow-md ring-1 ring-charcoal/10 backdrop-blur-sm transition hover:bg-cheese focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato sm:right-4"
+            >
+              <ChevronRight aria-hidden="true" className="size-5" />
+            </button>
+            <div
+              role="group"
+              aria-label="Selecionar pizza em destaque"
+              className="absolute right-4 top-4 z-10 flex items-center gap-0.5 rounded-full bg-cheese/85 px-1.5 py-1 shadow-sm ring-1 ring-charcoal/10 backdrop-blur-sm sm:right-6 sm:top-6"
             >
               {offers.map((offer, index) => (
-                <span
+                <button
                   key={offer.codigo}
-                  className={cn(
-                    'size-2 rounded-full transition-colors duration-300 motion-reduce:transition-none',
-                    index === activeIndex ? 'bg-charcoal' : 'bg-charcoal/20'
-                  )}
-                />
+                  type="button"
+                  aria-label={`Ver pizza ${offer.nome}`}
+                  aria-current={index === activeIndex ? 'true' : undefined}
+                  onClick={() => setActiveIndex(index)}
+                  className="flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tomato"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'size-2 rounded-full transition-colors duration-300 motion-reduce:transition-none',
+                      index === activeIndex ? 'bg-charcoal' : 'bg-charcoal/25 hover:bg-charcoal/50'
+                    )}
+                  />
+                </button>
               ))}
-            </span>
+            </div>
             <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[1.35rem] bg-cheese p-3 shadow-[0_12px_30px_rgba(17,17,17,0.18)] ring-1 ring-charcoal/10 sm:inset-x-4 sm:bottom-4 sm:p-4">
               <div className="min-w-0">
                 <p className="truncate font-display text-lg font-extrabold tracking-[-0.02em] text-charcoal sm:text-2xl">
