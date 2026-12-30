@@ -86,7 +86,7 @@ export default function CategoryPreview({
                 inert={!isOpen}
                 className={isOpen ? 'grid' : 'hidden'}
               >
-                <div className="min-h-0 overflow-hidden">
+                <div className="min-h-0">
                   <ul className="grid grid-cols-2 gap-3 px-4 pb-5 sm:gap-4 sm:px-6 sm:pb-6 lg:grid-cols-4">
                     {items.map((flavor) => (
                       <FlavorCard

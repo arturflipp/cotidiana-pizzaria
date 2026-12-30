@@ -11,6 +11,7 @@ export default function Hero({ onAddWhole }) {
   const prefersReducedMotion = useReducedMotion()
   const [activeIndex, setActiveIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [introDone, setIntroDone] = useState(false)
   const activeOffer = offers[activeIndex]
 
   useEffect(() => {
@@ -61,36 +62,54 @@ export default function Hero({ onAddWhole }) {
       >
         <div className="rounded-[2.5rem] bg-cheese p-2 shadow-[0_24px_60px_rgba(17,17,17,0.14)] sm:p-3">
           <div
-            className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-cream shadow-[inset_0_6px_22px_rgba(17,17,17,0.1)] ring-1 ring-inset ring-charcoal/10 sm:aspect-[16/11] lg:aspect-[4/3]"
+            className="group relative aspect-[4/3] rounded-[2rem] bg-cream shadow-[inset_0_6px_22px_rgba(17,17,17,0.1)] ring-1 ring-inset ring-charcoal/10 sm:aspect-[16/11] lg:aspect-[4/3]"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
           >
-            <AnimatePresence initial={false}>
+            <AnimatePresence initial={!prefersReducedMotion}>
               <motion.div
                 key={activeOffer.codigo}
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 28, scale: 0.98 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -28, scale: 0.98 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : {
+                        opacity: 0,
+                        x: introDone ? -22 : -44,
+                        scale: introDone ? 0.94 : 0.9,
+                        rotate: introDone ? 0 : -2.5
+                      }
+                }
+                animate={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: 26, scale: 0.96, rotate: 1.5 }
+                }
                 transition={
                   prefersReducedMotion
                     ? { duration: 0 }
-                    : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+                    : introDone
+                      ? { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+                      : { duration: 1.15, ease: [0.16, 1, 0.3, 1] }
                 }
+                onAnimationComplete={() => {
+                  if (!introDone) setIntroDone(true)
+                }}
                 className="absolute inset-0 flex items-center justify-center p-3 pb-24 sm:p-4 sm:pb-28"
               >
                 <img
                   src={activeOffer.imagem}
                   alt={`Foto ilustrativa de pizza ${activeOffer.nome}`}
                   fetchPriority="high"
-                  className="h-full w-full object-contain drop-shadow-[0_18px_22px_rgba(17,17,17,0.18)] transition duration-500 ease-out group-hover:scale-[1.03] group-hover:-rotate-1 group-hover:drop-shadow-[0_24px_28px_rgba(17,17,17,0.22)] motion-reduce:transform-none motion-reduce:transition-none"
+                  className="h-full w-full scale-[1.29] object-contain drop-shadow-[0_6px_10px_rgba(17,17,17,0.16)] drop-shadow-[0_18px_28px_rgba(17,17,17,0.24)] transition duration-500 ease-out group-hover:scale-[1.35] group-hover:-rotate-2 group-hover:drop-shadow-[0_8px_12px_rgba(17,17,17,0.18)] group-hover:drop-shadow-[0_24px_34px_rgba(17,17,17,0.28)] motion-reduce:transform-none motion-reduce:transition-none"
                 />
               </motion.div>
             </AnimatePresence>
             <span
               aria-hidden="true"
-              className="absolute right-5 top-5 flex items-center gap-1.5 sm:right-7 sm:top-7"
+              className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-cheese/85 px-2 py-1.5 shadow-sm ring-1 ring-charcoal/10 backdrop-blur-sm sm:right-6 sm:top-6"
             >
               {offers.map((offer, index) => (
                 <span
