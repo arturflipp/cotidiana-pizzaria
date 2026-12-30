@@ -30,18 +30,19 @@ const choiceClass = (selected) =>
       : 'bg-cheese text-charcoal ring-1 ring-charcoal/15 hover:bg-cream'
   )
 
-export default function OrderDrawer({ cart, onClose, onChangeQty, onRemove, onUpdateItem }) {
-  const [customer, setCustomer] = useState({
-    nome: '',
-    tipoEntrega: 'entrega',
-    endereco: '',
-    pagamento: 'Pix',
-    obsGeral: ''
-  })
+export default function OrderDrawer({
+  cart,
+  customer,
+  onUpdateCustomer,
+  onClose,
+  onChangeQty,
+  onRemove,
+  onUpdateItem
+}) {
   const [errors, setErrors] = useState({})
 
   const updateCustomer = (patch) => {
-    setCustomer((previous) => ({ ...previous, ...patch }))
+    onUpdateCustomer(patch)
     setErrors((previous) => {
       const next = { ...previous }
       for (const key of Object.keys(patch)) delete next[key]

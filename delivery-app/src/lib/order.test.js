@@ -31,14 +31,19 @@ describe('itens do pedido', () => {
     expect(itemTotal(item)).toBe(36)
   })
 
-  it('calcula meio a meio pela média dos dois sabores', () => {
+  it('cobra o maior preço entre os dois sabores no meio a meio', () => {
     const item = createCartItem({ id: 'meio', first: mussarela, second: palmito })
 
     expect(mussarela.preco).toBe(50)
     expect(palmito.preco).toBe(60)
-    expect(item.basePrice).toBe(55)
-    expect(itemUnitPrice(item)).toBe(55)
+    expect(item.basePrice).toBe(60)
+    expect(itemUnitPrice(item)).toBe(60)
     expect(item.categoryLabel).toBe('Tradizionale + Speciale')
+
+    const marguerita = flavorByCode.get('03')
+    const portuguesa = flavorByCode.get('10')
+    const exemplo = createCartItem({ id: 'exemplo', first: marguerita, second: portuguesa })
+    expect(exemplo.basePrice).toBe(60)
   })
 
   it('soma borda e quantidade no total do item e do carrinho', () => {
@@ -173,7 +178,7 @@ describe('mensagem e link do WhatsApp', () => {
     expect(message).toContain('Borda: Catupiry (+R$ 16,00)')
     expect(message).toContain('Obs.: bem assada')
     expect(message).toContain('1x Calabresa')
-    expect(message).toContain('*Total:* R$ 107,00\n+ taxa de entrega, valor a consultar')
+    expect(message).toContain('*Total:* R$ 112,00\n+ taxa de entrega, valor a consultar')
     expect(message).toContain('*Cliente:* Ana')
     expect(message).toContain('*Entrega:* Entrega')
     expect(message).toContain('*Endereço:* Rua das Flores, 10')

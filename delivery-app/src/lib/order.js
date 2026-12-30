@@ -8,6 +8,9 @@ let nextItemId = 0
 
 const roundCurrency = (value) => Math.round(Number(value || 0) * 100) / 100
 
+export const halfAndHalfPrice = (firstPrice, secondPrice) =>
+  roundCurrency(Math.max(Number(firstPrice || 0), Number(secondPrice || 0)))
+
 const summarizeFlavor = (flavor) => ({
   codigo: flavor.codigo,
   nome: flavor.nome,
@@ -19,7 +22,7 @@ export function createCartItem({ first, second = null, borda = null, obs = '', i
   const firstFlavor = summarizeFlavor(first)
   const secondFlavor = second ? summarizeFlavor(second) : null
   const basePrice = secondFlavor
-    ? roundCurrency((firstFlavor.preco + secondFlavor.preco) / 2)
+    ? halfAndHalfPrice(firstFlavor.preco, secondFlavor.preco)
     : firstFlavor.preco
   const categoryLabel = secondFlavor
     ? secondFlavor.categoriaNome === firstFlavor.categoriaNome

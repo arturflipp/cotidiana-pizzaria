@@ -2,6 +2,7 @@ import { Check, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { flavors, navCategories } from '../data/menu.js'
 import { formatBRL } from '../lib/format.js'
+import { halfAndHalfPrice } from '../lib/order.js'
 import { cn } from '../lib/utils.js'
 import Modal, { ModalCloseButton } from './Modal.jsx'
 
@@ -41,7 +42,7 @@ export default function HalfBuilder({ firstFlavor, onClose, onConfirm }) {
   }, [candidates, query, tabCodes])
 
   const total = secondFlavor
-    ? (Number(firstFlavor.preco) + Number(secondFlavor.preco)) / 2
+    ? halfAndHalfPrice(firstFlavor.preco, secondFlavor.preco)
     : null
 
   return (
@@ -183,7 +184,7 @@ export default function HalfBuilder({ firstFlavor, onClose, onConfirm }) {
         {visibleFlavors.length > 0 ? (
           <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {visibleFlavors.map((flavor) => {
-              const comboTotal = (Number(firstFlavor.preco) + Number(flavor.preco)) / 2
+              const comboTotal = halfAndHalfPrice(firstFlavor.preco, flavor.preco)
               const selected = secondFlavor?.codigo === flavor.codigo
 
               return (
@@ -239,14 +240,26 @@ export default function HalfBuilder({ firstFlavor, onClose, onConfirm }) {
             {total === null ? '—' : formatBRL(total)}
           </strong>
         </div>
-        <button
-          type="button"
-          disabled={!secondFlavor}
-          onClick={() => onConfirm?.({ first: firstFlavor, second: secondFlavor })}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-tomato px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(225,29,20,0.24)] transition-colors hover:bg-tomato-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato disabled:cursor-not-allowed disabled:bg-charcoal/20 disabled:text-charcoal/60 disabled:shadow-none motion-reduce:transition-none"
-        >
-          {secondFlavor ? 'Adicionar ao pedido' : 'Escolha a outra metade'}
-        </button>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <button
+            type="button"
+            disabled={!secondFlavor}
+            onClick={() => onConfirm?.({ first: firstFlavor, second: secondFlavor })}
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-tomato px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(225,29,20,0.24)] transition-colors hover:bg-tomato-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato disabled:cursor-not-allowed disabled:bg-charcoal/20 disabled:text-charcoal/60 disabled:shadow-none motion-reduce:transition-none"
+          >
+            {secondFlavor ? 'Adicionar ao pedido' : 'Escolha a outra metade'}
+          </button>
+          <button
+            type="button"
+            disabled={!secondFlavor}
+            onClick={() =>
+              onConfirm?.({ first: firstFlavor, second: secondFlavor }, { checkout: true })
+            }
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-transparent px-5 py-3 text-sm font-bold text-tomato-deep ring-1 ring-tomato transition-colors hover:bg-tomato/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tomato disabled:cursor-not-allowed disabled:text-charcoal/40 disabled:ring-charcoal/15 motion-reduce:transition-none"
+          >
+            Adicionar e finalizar
+          </button>
+        </div>
       </div>
     </Modal>
   )

@@ -108,25 +108,42 @@ describe('pedido pelo cardápio', () => {
     await user.type(within(dialog).getByLabelText('Buscar sabor'), 'palmito')
     expect(within(dialog).queryByRole('button', { name: /Bacon,/ })).not.toBeInTheDocument()
     const palmito = within(dialog).getByRole('button', { name: /Palmito,/ })
-    expect(normalize(palmito.textContent)).toContain('R$ 48,00')
+    expect(normalize(palmito.textContent)).toContain('R$ 60,00')
 
     await user.click(palmito)
 
     const confirm = within(dialog).getByRole('button', { name: 'Adicionar ao pedido' })
     expect(confirm).toBeEnabled()
-    expect(normalize(dialog.textContent)).toContain('R$ 48,00')
+    expect(normalize(dialog.textContent)).toContain('R$ 60,00')
 
     await user.click(confirm)
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     const bar = screen.getByRole('button', { name: /ver pedido/i })
     expect(normalize(bar.textContent)).toContain('1 item')
-    expect(normalize(bar.textContent)).toContain('R$ 48,00')
+    expect(normalize(bar.textContent)).toContain('R$ 60,00')
 
     await user.click(bar)
     const order = screen.getByRole('dialog', { name: 'Seu pedido' })
     expect(order.textContent).toContain('Meio a meio: Calabresa + Palmito')
     expect(order.textContent).toContain('Promocional (tam. grande) + Speciale')
+  })
+
+  it('adiciona meio a meio e abre direto o checkout', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const calabresa = cardFor('Calabresa')
+    await user.click(within(calabresa).getByRole('button', { name: /meio a meio/i }))
+    const builder = screen.getByRole('dialog', { name: 'Meio a meio' })
+    await user.click(within(builder).getByRole('tab', { name: 'Especiais' }))
+    await user.click(within(builder).getByRole('button', { name: /Palmito,/ }))
+    await user.click(within(builder).getByRole('button', { name: 'Adicionar e finalizar' }))
+
+    const order = screen.getByRole('dialog', { name: 'Seu pedido' })
+    expect(normalize(order.textContent)).toContain('Meio a meio: Calabresa + Palmito')
+    expect(normalize(order.textContent)).toContain('R$ 60,00')
+    expect(within(order).getByText('Finalizar pedido')).toBeInTheDocument()
   })
 
   it('fecha o montador com Escape e permite remover o item do pedido', async () => {
@@ -235,6 +252,35 @@ describe('pedido pelo cardápio', () => {
 
     await user.click(within(dialog).getByLabelText('Entrega'))
     expect(within(dialog).getByText('+ taxa de entrega, valor a consultar')).toBeInTheDocument()
+  })
+
+  it('mantém os dados do formulário ao fechar e reabrir o pedido', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(within(cardFor('Calabresa')).getByRole('button', { name: /pedir inteira/i }))
+    await user.click(screen.getByRole('button', { name: /ver pedido/i }))
+    let dialog = screen.getByRole('dialog', { name: 'Seu pedido' })
+
+    await user.type(within(dialog).getByLabelText('Nome'), 'Ana')
+    await user.type(within(dialog).getByLabelText('Endereço de entrega'), 'Rua das Flores, 10')
+    await user.click(within(dialog).getByLabelText('Cartão na entrega'))
+    await user.click(within(dialog).getByLabelText('Retirada'))
+    await user.type(within(dialog).getByLabelText('Observações do pedido'), 'Tocar o interfone')
+
+    await user.click(within(dialog).getByRole('button', { name: 'Fechar pedido' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /ver pedido/i }))
+    dialog = screen.getByRole('dialog', { name: 'Seu pedido' })
+
+    expect(within(dialog).getByLabelText('Nome')).toHaveValue('Ana')
+    expect(within(dialog).getByLabelText('Retirada')).toBeChecked()
+    expect(within(dialog).getByLabelText('Cartão na entrega')).toBeChecked()
+    expect(within(dialog).getByLabelText('Observações do pedido')).toHaveValue('Tocar o interfone')
+
+    await user.click(within(dialog).getByLabelText('Entrega'))
+    expect(within(dialog).getByLabelText('Endereço de entrega')).toHaveValue('Rua das Flores, 10')
   })
 
   it('leva a observação de cada pizza do combo do montador para o pedido', async () => {

@@ -17,12 +17,21 @@ import {
 } from './lib/order.js'
 import { cn } from './lib/utils.js'
 
+const defaultCustomer = {
+  nome: '',
+  tipoEntrega: 'entrega',
+  endereco: '',
+  pagamento: 'Pix',
+  obsGeral: ''
+}
+
 export default function App() {
   const [cart, setCart] = useState([])
   const [halfFlavor, setHalfFlavor] = useState(null)
   const [comboToBuild, setComboToBuild] = useState(null)
   const [orderOpen, setOrderOpen] = useState(false)
   const [announcement, setAnnouncement] = useState('')
+  const [customer, setCustomer] = useState(defaultCustomer)
 
   const addCartItem = useCallback((item) => {
     setCart((previous) => [...previous, item])
@@ -41,9 +50,10 @@ export default function App() {
   }, [])
 
   const handleConfirmHalf = useCallback(
-    ({ first, second }) => {
+    ({ first, second }, options) => {
       addCartItem(createCartItem({ first, second }))
       setHalfFlavor(null)
+      if (options?.checkout) setOrderOpen(true)
     },
     [addCartItem]
   )
@@ -75,6 +85,9 @@ export default function App() {
 
   const handleOpenOrder = useCallback(() => setOrderOpen(true), [])
   const handleCloseOrder = useCallback(() => setOrderOpen(false), [])
+  const handleUpdateCustomer = useCallback((patch) => {
+    setCustomer((previous) => ({ ...previous, ...patch }))
+  }, [])
 
   const handleChangeQty = useCallback((id, delta) => {
     setCart((previous) =>
@@ -129,6 +142,8 @@ export default function App() {
       {orderOpen && (
         <OrderDrawer
           cart={cart}
+          customer={customer}
+          onUpdateCustomer={handleUpdateCustomer}
           onClose={handleCloseOrder}
           onChangeQty={handleChangeQty}
           onRemove={handleRemoveItem}
