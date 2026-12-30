@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { combos } from '../data/menu.js'
@@ -41,6 +41,43 @@ describe('ComboCarousel', () => {
     expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual(
       combos.map((combo) => `Pedir combo: ${combo.nome}`)
     )
+  })
+
+  it('permite arrastar os combos com o toque', () => {
+    render(<ComboCarousel />)
+    const list = screen.getByRole('list', { name: 'Combos e destaques' })
+    let scrollLeft = 0
+    Object.defineProperty(list, 'scrollLeft', {
+      configurable: true,
+      get: () => scrollLeft,
+      set: (value) => {
+        scrollLeft = value
+      }
+    })
+    list.scrollTo = vi.fn()
+
+    fireEvent.pointerDown(list, {
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 250,
+      clientY: 20,
+      button: 0
+    })
+    fireEvent.pointerMove(list, {
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 150,
+      clientY: 20
+    })
+
+    expect(scrollLeft).toBe(100)
+
+    fireEvent.pointerUp(list, {
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 150,
+      clientY: 20
+    })
   })
 
   it('avisa qual combo o usuário quer pedir', async () => {

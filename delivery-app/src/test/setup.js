@@ -4,6 +4,14 @@ import { afterEach } from 'vitest'
 
 afterEach(cleanup)
 
+if (!window.IntersectionObserver) {
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+}
+
 if (!window.matchMedia) {
   window.matchMedia = (query) => ({
     matches: false,
