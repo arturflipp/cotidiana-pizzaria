@@ -1,12 +1,84 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { combos } from '../data/menu.js'
 import ComboCarousel from './ComboCarousel.jsx'
 
 const normalize = (value) => value.replace(/\u00a0/g, ' ')
 
+function setupCarouselGeometry(list) {
+  let scrollLeft = 0
+  Object.defineProperty(list, 'scrollLeft', {
+    configurable: true,
+    get: () => scrollLeft,
+    set: (value) => {
+      scrollLeft = value
+    }
+  })
+  Object.defineProperty(list, 'clientWidth', { configurable: true, value: 390 })
+  Object.defineProperty(list, 'scrollWidth', { configurable: true, value: 1069 })
+  list.getBoundingClientRect = () => ({
+    left: 0,
+    top: 0,
+    right: 390,
+    bottom: 450,
+    width: 390,
+    height: 450,
+    x: 0,
+    y: 0
+  })
+  within(list)
+    .getAllByRole('listitem')
+    .forEach((card, index) => {
+      const layoutLeft = 16 + index * 351
+      card.getBoundingClientRect = () => ({
+        left: layoutLeft - scrollLeft,
+        top: 0,
+        right: layoutLeft - scrollLeft + 335,
+        bottom: 400,
+        width: 335,
+        height: 400,
+        x: layoutLeft - scrollLeft,
+        y: 0
+      })
+    })
+  return { getScrollLeft: () => scrollLeft }
+}
+
+function mockAnimationFrames() {
+  const frames = []
+  let id = 0
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+    id += 1
+    frames.push(callback)
+    return id
+  })
+  vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {})
+  return {
+    flush() {
+      let time = 0
+      for (let i = 0; i < 10 && frames.length; i += 1) {
+        time += 500
+        const batch = frames.splice(0)
+        batch.forEach((callback) => callback(time))
+      }
+    }
+  }
+}
+
+const touch = (clientX, clientY = 20) => ({
+  pointerId: 5,
+  pointerType: 'touch',
+  clientX,
+  clientY,
+  button: 0
+})
+
 describe('ComboCarousel', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('apresenta três combos oficiais com preços e botões de pedido', () => {
     const onOrderCombo = vi.fn()
     render(<ComboCarousel onOrderCombo={onOrderCombo} />)
@@ -78,6 +150,41 @@ describe('ComboCarousel', () => {
       clientX: 150,
       clientY: 20
     })
+  })
+
+  it('volta para o combo atual quando o arraste é curto', async () => {
+    render(<ComboCarousel />)
+    const list = screen.getByRole('list', { name: 'Combos e destaques' })
+    const { getScrollLeft } = setupCarouselGeometry(list)
+    const frames = mockAnimationFrames()
+
+    fireEvent.pointerDown(list, touch(250))
+    fireEvent.pointerMove(list, touch(200))
+    fireEvent.pointerMove(list, touch(190))
+    expect(getScrollLeft()).toBe(60)
+
+    await new Promise((resolve) => setTimeout(resolve, 120))
+    fireEvent.pointerUp(list, touch(190))
+    frames.flush()
+
+    expect(getScrollLeft()).toBe(0)
+  })
+
+  it('encaixa no próximo combo ao arrastar mais da metade', async () => {
+    render(<ComboCarousel />)
+    const list = screen.getByRole('list', { name: 'Combos e destaques' })
+    const { getScrollLeft } = setupCarouselGeometry(list)
+    const frames = mockAnimationFrames()
+
+    fireEvent.pointerDown(list, touch(350))
+    fireEvent.pointerMove(list, touch(0))
+    expect(getScrollLeft()).toBe(350)
+
+    await new Promise((resolve) => setTimeout(resolve, 120))
+    fireEvent.pointerUp(list, touch(0))
+    frames.flush()
+
+    expect(getScrollLeft()).toBeCloseTo(339.5, 1)
   })
 
   it('avisa qual combo o usuário quer pedir', async () => {

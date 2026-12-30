@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MoveHorizontal } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { combos } from '../data/menu.js'
@@ -6,14 +6,23 @@ import { formatBRL } from '../lib/format.js'
 import { cn } from '../lib/utils.js'
 
 const DRAG_THRESHOLD = 6
-const FLING_VELOCITY = 0.35
+const PROJECTION_MS = 180
+const VELOCITY_WINDOW_MS = 100
 
 export default function ComboCarousel({ onOrderCombo }) {
   const prefersReducedMotion = useReducedMotion()
   const listRef = useRef(null)
   const dragState = useRef(null)
+  const animationRef = useRef(null)
   const suppressClick = useRef(false)
   const [dragging, setDragging] = useState(false)
+
+  useEffect(
+    () => () => {
+      if (animationRef.current) cancelAnimationFrame(animationRef.current)
+    },
+    []
+  )
 
   const cardTargetLeft = (index) => {
     const list = listRef.current
@@ -27,16 +36,13 @@ export default function ComboCarousel({ onOrderCombo }) {
     return Math.min(Math.max(target, 0), max)
   }
 
-  const nearestIndex = () => {
+  const targetIndexFor = (projectedLeft) => {
     const list = listRef.current
     if (!list) return 0
-    const listRect = list.getBoundingClientRect()
-    const center = listRect.left + listRect.width / 2
     let best = 0
     let bestDistance = Infinity
-    Array.from(list.children).forEach((card, index) => {
-      const rect = card.getBoundingClientRect()
-      const distance = Math.abs(rect.left + rect.width / 2 - center)
+    Array.from(list.children).forEach((_, index) => {
+      const distance = Math.abs(cardTargetLeft(index) - projectedLeft)
       if (distance < bestDistance) {
         bestDistance = distance
         best = index
@@ -45,16 +51,45 @@ export default function ComboCarousel({ onOrderCombo }) {
     return best
   }
 
-  const snapTo = (index) => {
+  const stopAnimation = () => {
+    if (animationRef.current) {
+      cancelAnimationFrame(animationRef.current)
+      animationRef.current = null
+    }
+  }
+
+  const restoreSnap = () => {
+    const list = listRef.current
+    if (list) list.style.scrollSnapType = ''
+  }
+
+  const animateTo = (targetLeft) => {
     const list = listRef.current
     if (!list) return
-    const clamped = Math.min(Math.max(index, 0), list.children.length - 1)
-    const left = cardTargetLeft(clamped)
-    if (typeof list.scrollTo === 'function') {
-      list.scrollTo({ left, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
-    } else {
-      list.scrollLeft = left
+    stopAnimation()
+    const startLeft = list.scrollLeft
+    const distance = targetLeft - startLeft
+    if (prefersReducedMotion || Math.abs(distance) < 1) {
+      list.scrollLeft = targetLeft
+      restoreSnap()
+      return
     }
+    const duration = Math.min(420, Math.max(240, Math.abs(distance) * 0.5))
+    let startTime = null
+    const step = (time) => {
+      if (startTime === null) startTime = time
+      const progress = Math.min((time - startTime) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      list.scrollLeft = startLeft + distance * eased
+      if (progress < 1) {
+        animationRef.current = requestAnimationFrame(step)
+      } else {
+        animationRef.current = null
+        list.scrollLeft = targetLeft
+        restoreSnap()
+      }
+    }
+    animationRef.current = requestAnimationFrame(step)
   }
 
   const resetDrag = () => {
@@ -62,18 +97,24 @@ export default function ComboCarousel({ onOrderCombo }) {
     setDragging(false)
   }
 
-  const handlePointerDown = (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
+  const settleToNearest = () => {
     const list = listRef.current
     if (!list) return
+    animateTo(cardTargetLeft(targetIndexFor(list.scrollLeft)))
+  }
+
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (dragState.current?.locked) return
+    const list = listRef.current
+    if (!list) return
+    stopAnimation()
     dragState.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      lastX: event.clientX,
-      lastTime: event.timeStamp || performance.now(),
-      velocity: 0,
       startScrollLeft: list.scrollLeft,
+      samples: [{ x: event.clientX, time: event.timeStamp || performance.now() }],
       locked: false,
       cancelled: false
     }
@@ -99,12 +140,10 @@ export default function ComboCarousel({ onOrderCombo }) {
       suppressClick.current = true
       setDragging(true)
     }
-    const now = event.timeStamp || performance.now()
-    const elapsed = now - state.lastTime
-    if (elapsed > 0) {
-      state.velocity = (event.clientX - state.lastX) / elapsed
-      state.lastX = event.clientX
-      state.lastTime = now
+    const time = event.timeStamp || performance.now()
+    state.samples.push({ x: event.clientX, time })
+    while (state.samples.length > 2 && time - state.samples[0].time > VELOCITY_WINDOW_MS) {
+      state.samples.shift()
     }
     list.scrollLeft = state.startScrollLeft - dx
   }
@@ -119,15 +158,22 @@ export default function ComboCarousel({ onOrderCombo }) {
         list.releasePointerCapture?.(state.pointerId)
       } catch {}
       const now = event?.timeStamp || performance.now()
-      const velocity = now - state.lastTime > 120 ? 0 : state.velocity
-      let target = nearestIndex()
-      if (velocity <= -FLING_VELOCITY) target += 1
-      else if (velocity >= FLING_VELOCITY) target -= 1
-      list.style.scrollSnapType = ''
-      snapTo(target)
+      let velocity = 0
+      const first = state.samples[0]
+      const last = state.samples[state.samples.length - 1]
+      if (now - last.time <= VELOCITY_WINDOW_MS && last.time > first.time) {
+        velocity = (last.x - first.x) / (last.time - first.time)
+      }
+      const currentIndex = targetIndexFor(list.scrollLeft)
+      const projectedLeft = list.scrollLeft - velocity * PROJECTION_MS
+      const projectedIndex = targetIndexFor(projectedLeft)
+      const targetIndex = Math.min(Math.max(projectedIndex, currentIndex - 1), currentIndex + 1)
+      animateTo(cardTargetLeft(targetIndex))
       window.setTimeout(() => {
         suppressClick.current = false
       }, 0)
+    } else if (list.style.scrollSnapType === 'none') {
+      settleToNearest()
     }
     resetDrag()
   }
@@ -139,8 +185,9 @@ export default function ComboCarousel({ onOrderCombo }) {
       try {
         list.releasePointerCapture?.(state.pointerId)
       } catch {}
-      list.style.scrollSnapType = ''
-      snapTo(nearestIndex())
+      settleToNearest()
+    } else if (list?.style.scrollSnapType === 'none') {
+      settleToNearest()
     }
     resetDrag()
   }
@@ -190,8 +237,8 @@ export default function ComboCarousel({ onOrderCombo }) {
         onPointerCancel={handlePointerCancel}
         onClickCapture={handleClickCapture}
         className={cn(
-          '-mx-4 flex touch-pan-y snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0',
-          dragging ? 'cursor-grabbing select-none' : 'cursor-grab'
+          '-mx-4 flex touch-pan-y snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 pt-1 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0',
+          dragging ? 'cursor-grabbing' : 'cursor-grab'
         )}
       >
         {combos.map((combo) => (
