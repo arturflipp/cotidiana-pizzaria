@@ -29,32 +29,32 @@ export default function ComboCarousel({ onOrderCombo }) {
         {combos.map((combo) => (
           <li
             key={combo.id}
-            className="w-[82%] min-w-[82%] shrink-0 snap-center sm:w-[320px] sm:min-w-[320px] lg:w-[340px] lg:min-w-[340px]"
+            className="w-[86%] min-w-[86%] shrink-0 snap-center sm:w-[280px] sm:min-w-[280px] lg:w-[300px] lg:min-w-[300px]"
           >
-            <article className="flex h-full flex-col rounded-[28px] bg-cheese p-3 shadow-[0_12px_32px_rgba(17,17,17,0.08)] ring-1 ring-charcoal/5">
-              <div className="relative overflow-hidden rounded-[22px] bg-charcoal">
+            <article className="group flex h-full flex-col rounded-[1.5rem] bg-cheese p-3 shadow-[0_8px_24px_rgba(17,17,17,0.06)] ring-1 ring-charcoal/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(17,17,17,0.12)] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-[1.75rem] sm:p-5">
+              <div className="relative">
                 <img
                   src={combo.imagem}
                   alt={`${combo.nome}: ${combo.descricao}`}
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[4/3] w-full object-contain drop-shadow-[0_12px_14px_rgba(17,17,17,0.16)] transition duration-500 ease-out group-hover:scale-110 group-hover:rotate-[5deg] group-hover:drop-shadow-[0_22px_24px_rgba(17,17,17,0.22)] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-tomato px-3 py-1.5 text-xs font-bold text-white shadow-sm">
+                <span className="absolute left-1 top-1 rounded-full bg-tomato px-3 py-1.5 text-xs font-bold text-white shadow-sm sm:left-2 sm:top-2">
                   {combo.selo}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col px-2 pb-2 pt-4 sm:px-3 sm:pt-5">
-                <h3 className="font-display text-2xl font-bold tracking-[-0.025em] text-charcoal">
+              <div className="flex flex-1 flex-col items-center px-1 pb-2 pt-4 text-center sm:px-2 sm:pt-5">
+                <h3 className="font-display text-xl font-extrabold tracking-[-0.02em] text-tomato-deep sm:text-2xl">
                   {combo.nome}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-secondary">{combo.descricao}</p>
-                <div className="mt-auto pt-4">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <p className="mt-2 text-sm leading-relaxed text-secondary">{combo.descricao}</p>
+                <div className="mt-auto w-full pt-4">
+                  <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
                     {combo.precoAnterior && (
                       <span className="text-sm font-medium text-secondary line-through">
                         De {formatBRL(combo.precoAnterior)}
                       </span>
                     )}
-                    <span className="font-display text-[1.75rem] font-extrabold leading-none tracking-[-0.03em] text-charcoal">
+                    <span className="font-display text-2xl font-extrabold leading-none tracking-[-0.03em] text-charcoal sm:text-[1.75rem]">
                       {formatBRL(combo.precoAtual)}
                     </span>
                   </div>

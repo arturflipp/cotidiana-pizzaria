@@ -11,7 +11,7 @@ const normalizeText = (value) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 
-const categoryTabs = navCategories.filter((category) => category.kind !== 'filter')
+const categoryTabs = navCategories
 
 export default function HalfBuilder({ firstFlavor, onClose, onConfirm }) {
   const [activeTab, setActiveTab] = useState('todos')
@@ -73,14 +73,14 @@ export default function HalfBuilder({ firstFlavor, onClose, onConfirm }) {
               <img
                 src={firstFlavor.imagem}
                 alt={`Metade ${firstFlavor.nome}`}
-                className="absolute inset-0 size-full object-cover"
+                className="absolute inset-0 size-full object-contain"
                 style={{ clipPath: 'inset(0 50% 0 0)' }}
               />
               {secondFlavor ? (
                 <img
                   src={secondFlavor.imagem}
                   alt={`Metade ${secondFlavor.nome}`}
-                  className="absolute inset-0 size-full object-cover"
+                  className="absolute inset-0 size-full object-contain"
                   style={{ clipPath: 'inset(0 0 0 50%)' }}
                 />
               ) : (
@@ -204,7 +204,7 @@ export default function HalfBuilder({ firstFlavor, onClose, onConfirm }) {
                       src={flavor.imagem}
                       alt=""
                       loading="lazy"
-                      className="size-10 shrink-0 rounded-full object-cover sm:size-12"
+                      className="size-10 shrink-0 rounded-full object-contain sm:size-12"
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-display text-sm font-bold leading-tight text-charcoal">

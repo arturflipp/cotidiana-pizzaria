@@ -17,6 +17,7 @@ import {
 } from '../lib/order.js'
 import { cn } from '../lib/utils.js'
 import Modal, { ModalCloseButton } from './Modal.jsx'
+import OrderApps from './OrderApps.jsx'
 
 const inputClass =
   'min-h-11 w-full rounded-xl border-0 bg-cheese px-3 py-2.5 text-sm text-charcoal ring-1 ring-charcoal/15 placeholder:text-secondary/70 focus:outline-none focus:ring-2 focus:ring-tomato'
@@ -100,6 +101,7 @@ export default function OrderDrawer({ cart, onClose, onChangeQty, onRemove, onUp
           >
             Voltar ao cardápio
           </button>
+          <OrderApps layout="row" className="mt-2 w-full" />
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
@@ -256,6 +258,8 @@ export default function OrderDrawer({ cart, onClose, onChangeQty, onRemove, onUp
                 )
               })}
             </ul>
+
+            <OrderApps layout="row" />
 
             <section aria-labelledby="checkout-title" className="space-y-5">
               <div>

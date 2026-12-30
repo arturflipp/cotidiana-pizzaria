@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App.jsx'
+import { deliveryApps } from '../data/menu.js'
 
 const normalize = (value) => value.replace(/\u00a0/g, ' ')
 const originalScrollIntoView = Element.prototype.scrollIntoView
@@ -147,6 +148,29 @@ describe('pedido pelo cardápio', () => {
 
     expect(screen.queryByRole('button', { name: /ver pedido/i })).not.toBeInTheDocument()
     expect(within(dialog).getByText('Seu pedido está vazio.')).toBeInTheDocument()
+    for (const app of deliveryApps) {
+      expect(within(dialog).getByRole('link', { name: `Pedir pelo ${app.nome}` })).toHaveAttribute(
+        'href',
+        app.url
+      )
+    }
+  })
+
+  it('oferece pedir pelo iFood ou 99 também com itens no pedido', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(within(cardFor('Calabresa')).getByRole('button', { name: /pedir inteira/i }))
+    await user.click(screen.getByRole('button', { name: /ver pedido/i }))
+    const dialog = screen.getByRole('dialog', { name: 'Seu pedido' })
+
+    for (const app of deliveryApps) {
+      const link = within(dialog).getByRole('link', { name: `Pedir pelo ${app.nome}` })
+      expect(link).toHaveAttribute('href', app.url)
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noreferrer')
+      expect(link.querySelector('img')).toHaveAttribute('src', app.icon)
+    }
   })
 
   it('adiciona a Pizza do Dia direto ao pedido', async () => {

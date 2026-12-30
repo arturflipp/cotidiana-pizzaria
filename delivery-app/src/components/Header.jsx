@@ -1,4 +1,4 @@
-import { MapPin, Star } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { store } from '../data/menu.js'
 import { getStoreStatus } from '../lib/storeStatus.js'
 import StatusBadge from './StatusBadge.jsx'
@@ -20,14 +20,6 @@ export default function Header() {
           <span className="inline-flex items-center gap-1.5">
             <MapPin aria-hidden="true" className="size-4 text-tomato" />
             {store.enderecoCurto}
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden size-1 rounded-full bg-secondary/50 sm:inline-block"
-          />
-          <span className="inline-flex items-center gap-1.5">
-            <Star aria-hidden="true" className="size-4 fill-fire text-fire" />
-            {store.avaliacao} ({store.avaliacoes} avaliações)
           </span>
         </p>
       </div>

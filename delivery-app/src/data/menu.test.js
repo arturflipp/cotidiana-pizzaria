@@ -9,13 +9,14 @@ const imagesDir = resolve(process.cwd(), 'public/images')
 const normalize = (value) => value.replace(/\u00a0/g, ' ')
 
 describe('dados do cardápio', () => {
-  it('preserva os 47 sabores nas quatro faixas e preços atuais', () => {
+  it('preserva os 47 sabores, os preços atuais e separa os doces em sua própria categoria', () => {
     expect(flavors).toHaveLength(47)
     expect(categories.map((category) => [category.id, category.preco, category.itens.length])).toEqual([
       ['promocional', 36, 5],
-      ['tradizionale', 50, 12],
-      ['speciale', 60, 14],
-      ['premium', 70, 16]
+      ['tradizionale', 50, 9],
+      ['speciale', 60, 11],
+      ['premium', 70, 14],
+      ['doces', null, 9]
     ])
     expect(borders.map((borda) => [borda.nome, borda.preco])).toEqual([
       ['Catupiry', 16],
@@ -30,9 +31,9 @@ describe('dados do cardápio', () => {
       navCategories.map((category) => [category.id, category.label, category.count, category.priceLabel])
     ).toEqual([
       ['ofertas', 'Ofertas', 5, 'R$ 36'],
-      ['tradicionais', 'Tradicionais', 12, 'R$ 50'],
-      ['especiais', 'Especiais', 14, 'R$ 60'],
-      ['premium', 'Premium', 16, 'R$ 70'],
+      ['tradicionais', 'Tradicionais', 9, 'R$ 50'],
+      ['especiais', 'Especiais', 11, 'R$ 60'],
+      ['premium', 'Premium', 14, 'R$ 70'],
       ['doces', 'Doces', 9, 'R$ 36–70']
     ])
     expect(navCategories.find((category) => category.id === 'ofertas').flavorCodes).toEqual([
@@ -62,11 +63,14 @@ describe('dados do cardápio', () => {
     expect(store.whatsappExibicao).toBe(rawCardapio.loja.whatsapp_exibicao)
     expect(store.horario).toBe(rawCardapio.loja.horario)
     expect(store.instagram).toBe(rawCardapio.loja.instagram)
-    expect(flavors.map((flavor) => [flavor.codigo, flavor.nome, flavor.preco, flavor.descricao])).toEqual(
-      rawCardapio.categorias.flatMap((category) =>
-        category.itens.map((item) => [item.codigo, item.nome, category.preco, item.descricao])
-      )
+    const flavorsByCode = new Map(flavors.map((flavor) => [flavor.codigo, flavor]))
+    const rawFlavors = rawCardapio.categorias.flatMap((category) =>
+      category.itens.map((item) => [item.codigo, item.nome, category.preco, item.descricao])
     )
+    expect(flavorsByCode.size).toBe(47)
+    for (const [codigo, nome, preco, descricao] of rawFlavors) {
+      expect(flavorsByCode.get(codigo)).toMatchObject({ codigo, nome, preco, descricao })
+    }
     expect(borders.map((borda) => [borda.nome, borda.preco])).toEqual(
       rawCardapio.bordas_recheadas
         .filter((borda) => borda.disponivel !== false)
@@ -74,14 +78,36 @@ describe('dados do cardápio', () => {
     )
   })
 
-  it('trata Doces como filtro dos sabores já existentes, sem duplicar o cardápio', () => {
+  it('reúne os 9 doces em Doces sem duplicar sabores e mantém a oferta doce em Ofertas', () => {
     const doces = navCategories.find((category) => category.id === 'doces')
+    const ofertas = navCategories.find((category) => category.id === 'ofertas')
+    const outrosDoces = navCategories
+      .filter((category) => !['doces', 'ofertas'].includes(category.id))
+      .flatMap((category) => category.flavorCodes)
+    const allCategoryCodes = navCategories.flatMap((category) => category.flavorCodes)
     const uniqueCodes = new Set(flavors.map((flavor) => flavor.codigo))
+    const repeatedCodes = allCategoryCodes.filter(
+      (code, index) => allCategoryCodes.indexOf(code) !== index
+    )
 
     expect(uniqueCodes.size).toBe(47)
-    expect(doces.kind).toBe('filter')
-    expect(doces.flavorCodes).toHaveLength(9)
-    expect(doces.flavorCodes.every((code) => uniqueCodes.has(code))).toBe(true)
+    expect(flavors).toHaveLength(47)
+    expect(doces.kind).toBeUndefined()
+    expect(doces.count).toBe(9)
+    expect(doces.flavorCodes).toEqual(['29', '17', '18', '07', '28', '30', '32', '50', '34'])
+    expect(ofertas.count).toBe(5)
+    expect(ofertas.flavorCodes).toEqual(['05', '03', '06', '16', '29'])
+    expect(outrosDoces.some((code) => doces.flavorCodes.includes(code))).toBe(false)
+    expect(repeatedCodes).toEqual(['29'])
+    expect(new Set(allCategoryCodes).size).toBe(47)
+    expect(flavors.find((flavor) => flavor.codigo === '29')).toMatchObject({
+      categoriaNome: 'Doces',
+      preco: 36
+    })
+    expect(flavors.find((flavor) => flavor.codigo === '34')).toMatchObject({
+      categoriaNome: 'Doces',
+      preco: 70
+    })
   })
 
   it('traz três combos oficiais com suas regras de pedido', () => {
@@ -123,6 +149,8 @@ describe('dados do cardápio', () => {
       ...navCategories.map((category) => category.image)
     ]
     expect(paths.every((path) => path.startsWith('/images/'))).toBe(true)
+    expect(flavors.every((flavor) => flavor.imagem.endsWith('.webp'))).toBe(true)
+    expect(new Set(flavors.map((flavor) => flavor.imagem)).size).toBe(47)
     for (const path of paths) {
       expect(existsSync(join(imagesDir, path.replace('/images/', ''))), path).toBe(true)
     }

@@ -146,28 +146,25 @@ describe('CategoryBar', () => {
 describe('acordeões do cardápio', () => {
   const normalize = (value) => value.replace(/\u00a0/g, ' ')
 
-  it('mostra os 47 sabores únicos e deixa só Ofertas aberta no início', () => {
+  it('mostra os 47 sabores únicos com todas as categorias abertas no início', () => {
     render(<Menu />)
 
     expect(screen.getByRole('heading', { name: 'Cardápio' })).toBeInTheDocument()
     const cards = [...document.querySelectorAll('#cardapio [data-flavor-code]')]
-    expect(cards).toHaveLength(47)
+    expect(cards).toHaveLength(48)
     expect(new Set(cards.map((card) => card.dataset.flavorCode)).size).toBe(47)
-    expect(document.getElementById('doces')).toBeNull()
-
-    expect(screen.getByRole('button', { name: 'Ofertas, 5 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
-    )
-    for (const [label, count] of [
-      ['Tradicionais', 12],
-      ['Especiais', 14],
-      ['Premium', 16]
+    for (const [id, label, count] of [
+      ['ofertas', 'Ofertas', 5],
+      ['tradicionais', 'Tradicionais', 9],
+      ['especiais', 'Especiais', 11],
+      ['premium', 'Premium', 14],
+      ['doces', 'Doces', 9]
     ]) {
       expect(screen.getByRole('button', { name: `${label}, ${count} sabores` })).toHaveAttribute(
         'aria-expanded',
-        'false'
+        'true'
       )
+      expect(document.getElementById(`${id}-panel`)).toBeVisible()
     }
     expect(within(document.getElementById('ofertas-panel')).getAllByRole('listitem')).toHaveLength(5)
 
@@ -178,23 +175,41 @@ describe('acordeões do cardápio', () => {
       'Molho, mussarela, calabresa, com ou sem cebola e orégano'
     )
     expect(normalize(calabresa.textContent)).toContain('R$ 36,00')
-    expect(within(calabresa).getByRole('img')).toHaveAttribute('src', '/images/pizza-calabresa.jpg')
+    expect(within(calabresa).getByRole('img')).toHaveAttribute('src', '/images/pizza-calabresa.webp')
     expect(within(calabresa).getByRole('button', { name: /pedir inteira/i })).toBeInTheDocument()
     expect(within(calabresa).getByRole('button', { name: /meio a meio/i })).toBeInTheDocument()
   })
 
-  it('abre as categorias escolhidas sem fechar as anteriores', async () => {
+  it('minimiza e reabre uma categoria só com clique, sem fechar as outras', async () => {
     const user = userEvent.setup()
     render(<Menu />)
-
-    expect(document.getElementById('ofertas-panel')).toBeVisible()
-    expect(document.getElementById('tradicionais-panel')).not.toBeVisible()
-
-    await user.click(screen.getByRole('button', { name: 'Tradicionais, 12 sabores' }))
+    const nav = screen.getByRole('navigation', { name: 'Categorias do cardápio' })
 
     expect(document.getElementById('ofertas-panel')).toBeVisible()
     expect(document.getElementById('tradicionais-panel')).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Tradicionais, 12 sabores' })).toHaveAttribute(
+
+    await user.click(screen.getByRole('button', { name: 'Tradicionais, 9 sabores' }))
+
+    expect(document.getElementById('ofertas-panel')).toBeVisible()
+    expect(document.getElementById('especiais-panel')).toBeVisible()
+    expect(document.getElementById('tradicionais-panel')).not.toBeVisible()
+    expect(screen.getByRole('button', { name: 'Tradicionais, 9 sabores' })).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    )
+    expect(screen.getByRole('button', { name: 'Ofertas, 5 sabores' })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    )
+    expect(screen.getByRole('button', { name: 'Especiais, 11 sabores' })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    )
+
+    await user.click(within(nav).getByRole('button', { name: 'Tradicionais' }))
+
+    expect(document.getElementById('tradicionais-panel')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Tradicionais, 9 sabores' })).toHaveAttribute(
       'aria-expanded',
       'true'
     )
@@ -203,23 +218,7 @@ describe('acordeões do cardápio', () => {
       'true'
     )
     expect(within(document.getElementById('tradicionais-panel')).getAllByRole('listitem')).toHaveLength(
-      12
-    )
-
-    const nav = screen.getByRole('navigation', { name: 'Categorias do cardápio' })
-    await user.click(within(nav).getByRole('button', { name: 'Especiais' }))
-
-    expect(screen.getByRole('button', { name: 'Especiais, 14 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
-    )
-    expect(screen.getByRole('button', { name: 'Tradicionais, 12 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
-    )
-    expect(screen.getByRole('button', { name: 'Ofertas, 5 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
+      9
     )
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({
       behavior: 'smooth',
@@ -227,10 +226,20 @@ describe('acordeões do cardápio', () => {
     })
   })
 
-  it('usa Doces como filtro dos 9 sabores já existentes sem duplicar o cardápio', async () => {
+  it('mostra Doces como categoria própria e mantém a oferta doce também em Ofertas', async () => {
     const user = userEvent.setup()
     render(<Menu />)
     const nav = screen.getByRole('navigation', { name: 'Categorias do cardápio' })
+    const sweetCodes = ['07', '17', '18', '28', '29', '30', '32', '34', '50']
+    const sectionCodes = (sectionId) =>
+      [...document.querySelectorAll(`#${sectionId} [data-flavor-code]`)].map(
+        (card) => card.dataset.flavorCode
+      )
+
+    for (const sectionId of ['tradicionais', 'especiais', 'premium']) {
+      expect(sectionCodes(sectionId).some((code) => sweetCodes.includes(code))).toBe(false)
+    }
+    expect(sectionCodes('ofertas').filter((code) => sweetCodes.includes(code))).toEqual(['29'])
 
     await user.click(within(nav).getByRole('button', { name: 'Doces' }))
 
@@ -238,25 +247,24 @@ describe('acordeões do cardápio', () => {
       'aria-current',
       'true'
     )
-    expect(document.getElementById('ofertas')).toBeNull()
-    const filtered = [...document.querySelectorAll('#doces [data-flavor-code]')]
-    expect(filtered).toHaveLength(9)
-    expect(new Set(filtered.map((card) => card.dataset.flavorCode)).size).toBe(9)
-    expect(filtered.map((card) => card.dataset.flavorCode).sort()).toEqual(
-      ['07', '17', '18', '28', '29', '30', '32', '34', '50'].sort()
-    )
-
-    await user.click(within(nav).getByRole('button', { name: 'Ofertas' }))
-
-    expect(document.getElementById('doces')).toBeNull()
-    expect(document.querySelectorAll('#cardapio [data-flavor-code]')).toHaveLength(47)
-    expect(screen.getByRole('button', { name: 'Ofertas, 5 sabores' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Doces, 9 sabores' })).toHaveAttribute(
       'aria-expanded',
       'true'
     )
+    expect(within(document.getElementById('ofertas-panel')).getAllByRole('listitem')).toHaveLength(5)
+    const docesItems = [...document.querySelectorAll('#doces [data-flavor-code]')]
+    expect(docesItems).toHaveLength(9)
+    expect(docesItems.map((card) => card.dataset.flavorCode).sort()).toEqual(sweetCodes)
+    expect(document.querySelectorAll('#cardapio [data-flavor-code]')).toHaveLength(48)
+    expect(document.querySelectorAll('#cardapio [data-flavor-code="29"]')).toHaveLength(2)
+    expect(document.querySelectorAll('#ofertas [data-flavor-code="29"]')).toHaveLength(1)
+    expect(document.querySelectorAll('#doces [data-flavor-code="29"]')).toHaveLength(1)
   })
 
-  it('abre a categoria que entra na tela ao rolar sem mexer na rolagem', () => {
+  it('não reabre uma categoria minimizada ao rolar a página', async () => {
+    const user = userEvent.setup()
+    let now = 1000
+    vi.spyOn(performance, 'now').mockImplementation(() => now)
     stubScroll(300, 2500, 900)
     render(<Menu />)
 
@@ -264,18 +272,25 @@ describe('acordeões do cardápio', () => {
     const tradicionais = document.getElementById('tradicionais')
     const especiais = document.getElementById('especiais')
     const premium = document.getElementById('premium')
-    const tradicionaisButton = screen.getByRole('button', { name: 'Tradicionais, 12 sabores' })
+    const doces = document.getElementById('doces')
+    const tradicionaisButton = screen.getByRole('button', { name: 'Tradicionais, 9 sabores' })
+
+    await user.click(tradicionaisButton)
+    expect(tradicionaisButton).toHaveAttribute('aria-expanded', 'false')
+    now = 5000
 
     ofertas.getBoundingClientRect = () => ({ top: -260 })
     tradicionais.getBoundingClientRect = () => ({ top: 110 })
     especiais.getBoundingClientRect = () => ({ top: 520 })
     premium.getBoundingClientRect = () => ({ top: 820 })
+    doces.getBoundingClientRect = () => ({ top: 1400 })
 
     act(() => {
       window.dispatchEvent(new Event('scroll'))
     })
 
-    expect(tradicionaisButton).toHaveAttribute('aria-expanded', 'true')
+    expect(tradicionaisButton).toHaveAttribute('aria-expanded', 'false')
+    expect(document.getElementById('tradicionais-panel')).not.toBeVisible()
     expect(screen.getByRole('button', { name: 'Ofertas, 5 sabores' })).toHaveAttribute(
       'aria-expanded',
       'true'
@@ -284,7 +299,10 @@ describe('acordeões do cardápio', () => {
     expect(window.scrollBy).not.toHaveBeenCalled()
   })
 
-  it('abre as categorias em sequência conforme a descida, mantendo as anteriores', () => {
+  it('mantém as categorias minimizadas fechadas ao rolar em sequência', async () => {
+    const user = userEvent.setup()
+    let now = 1000
+    vi.spyOn(performance, 'now').mockImplementation(() => now)
     let scrollY = 1000
     let frameCallback = null
     vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(5000)
@@ -297,8 +315,12 @@ describe('acordeões do cardápio', () => {
     vi.stubGlobal('cancelAnimationFrame', () => {})
     render(<Menu />)
 
+    await user.click(screen.getByRole('button', { name: 'Tradicionais, 9 sabores' }))
+    await user.click(screen.getByRole('button', { name: 'Premium, 14 sabores' }))
+    now = 5000
+
     const sections = Object.fromEntries(
-      ['ofertas', 'tradicionais', 'especiais', 'premium'].map((id) => [
+      ['ofertas', 'tradicionais', 'especiais', 'premium', 'doces'].map((id) => [
         id,
         document.getElementById(id)
       ])
@@ -313,46 +335,38 @@ describe('acordeões do cardápio', () => {
         frameCallback?.(0)
       })
     }
-
-    scrollToCategory({ ofertas: -500, tradicionais: 100, especiais: 600, premium: 1000 }, 1000)
-    expect(screen.getByRole('button', { name: 'Ofertas, 5 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
-    )
-    expect(screen.getByRole('button', { name: 'Tradicionais, 12 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
-    )
-    expect(screen.getByRole('button', { name: 'Especiais, 14 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'false'
-    )
+    const expectStates = () => {
+      for (const [label, expanded] of [
+        ['Ofertas, 5 sabores', 'true'],
+        ['Tradicionais, 9 sabores', 'false'],
+        ['Especiais, 11 sabores', 'true'],
+        ['Premium, 14 sabores', 'false'],
+        ['Doces, 9 sabores', 'true']
+      ]) {
+        expect(screen.getByRole('button', { name: label })).toHaveAttribute(
+          'aria-expanded',
+          expanded
+        )
+      }
+    }
 
     scrollToCategory(
-      { ofertas: -1000, tradicionais: -400, especiais: 100, premium: 600 },
+      { ofertas: -500, tradicionais: 100, especiais: 600, premium: 1000, doces: 1400 },
+      1000
+    )
+    expectStates()
+
+    scrollToCategory(
+      { ofertas: -1000, tradicionais: -400, especiais: 100, premium: 600, doces: 1000 },
       2000
     )
-    expect(screen.getByRole('button', { name: 'Especiais, 14 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'true'
-    )
-    expect(screen.getByRole('button', { name: 'Premium, 16 sabores' })).toHaveAttribute(
-      'aria-expanded',
-      'false'
-    )
+    expectStates()
 
     scrollToCategory(
-      { ofertas: -1500, tradicionais: -900, especiais: -300, premium: 100 },
+      { ofertas: -1500, tradicionais: -900, especiais: -300, premium: 100, doces: 500 },
       3000
     )
-    for (const label of [
-      'Ofertas, 5 sabores',
-      'Tradicionais, 12 sabores',
-      'Especiais, 14 sabores',
-      'Premium, 16 sabores'
-    ]) {
-      expect(screen.getByRole('button', { name: label })).toHaveAttribute('aria-expanded', 'true')
-    }
+    expectStates()
     expect(window.scrollBy).not.toHaveBeenCalled()
     expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled()
   })

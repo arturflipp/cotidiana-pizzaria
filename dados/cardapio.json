@@ -27,35 +27,35 @@
         {
           "codigo": "05",
           "descricao": "Molho, mussarela, calabresa, com ou sem cebola e orégano",
-          "foto": "/fotos/padronizadas/pizza-calabresa.jpg",
+          "foto": "/fotos/padronizadas/pizza-calabresa.webp",
           "nome": "Calabresa",
           "disponivel": true
         },
         {
           "codigo": "03",
           "descricao": "Molho, mussarela, tomate, azeitonas e manjericão",
-          "foto": "/fotos/padronizadas/pizza-marguerita.jpg",
+          "foto": "/fotos/padronizadas/pizza-marguerita.webp",
           "nome": "Marguerita",
           "disponivel": true
         },
         {
           "codigo": "06",
           "descricao": "Molho, mussarela, presunto e orégano",
-          "foto": "/fotos/padronizadas/pizza-presunto.jpg",
+          "foto": "/fotos/padronizadas/pizza-presunto.webp",
           "nome": "Presunto",
           "disponivel": true
         },
         {
           "codigo": "16",
           "descricao": "Molho, mussarela, lombinho canadense, azeitonas e orégano",
-          "foto": "/fotos/padronizadas/pizza-lombinho.jpg",
+          "foto": "/fotos/padronizadas/pizza-lombinho.webp",
           "nome": "Lombinho",
           "disponivel": true
         },
         {
           "codigo": "29",
           "descricao": "Mussarela e chocolate ao leite",
-          "foto": "/fotos/padronizadas/pizza-chocolate.jpg",
+          "foto": "/fotos/padronizadas/pizza-chocolate.webp",
           "nome": "Chocolate",
           "disponivel": true
         }
@@ -68,72 +68,84 @@
         {
           "codigo": "01",
           "descricao": "Molho, mussarela, azeitonas e orégano",
+          "foto": "/fotos/padronizadas/pizza-mussarela.webp",
           "nome": "Mussarela",
           "disponivel": true
         },
         {
           "codigo": "02",
           "descricao": "Molho, alho crocante, mussarela e orégano",
+          "foto": "/fotos/padronizadas/pizza-alho.webp",
           "nome": "Alho",
           "disponivel": true
         },
         {
           "codigo": "04",
           "descricao": "Molho, mussarela, milho e orégano",
+          "foto": "/fotos/padronizadas/pizza-milho.webp",
           "nome": "Milho",
           "disponivel": true
         },
         {
           "codigo": "08",
           "descricao": "Molho, mussarela, tomate, cebola, azeitonas e orégano",
+          "foto": "/fotos/padronizadas/pizza-tomate.webp",
           "nome": "Tomate",
           "disponivel": true
         },
         {
           "codigo": "09",
           "descricao": "Molho, mussarela, cebola, presunto, tomate, azeitonas e orégano",
+          "foto": "/fotos/padronizadas/pizza-napolitana.webp",
           "nome": "Napolitana",
           "disponivel": true
         },
         {
           "codigo": "14",
           "descricao": "Molho, mussarela, calabresa, alho crocante, tomate, cebola e manjericão",
+          "foto": "/fotos/padronizadas/pizza-calabresa-com-alho.webp",
           "nome": "Calabresa com Alho",
           "disponivel": true
         },
         {
           "codigo": "11",
           "descricao": "Molho, mussarela, cebola, calabresa, pimenta calabresa e orégano",
+          "foto": "/fotos/padronizadas/pizza-picante.webp",
           "nome": "Picante",
           "disponivel": true
         },
         {
           "codigo": "12",
           "descricao": "Molho, mussarela, frango, azeitonas e orégano",
+          "foto": "/fotos/padronizadas/pizza-frango.webp",
           "nome": "Frango",
           "disponivel": true
         },
         {
           "codigo": "37",
           "descricao": "Molho, mussarela, calabresa, tomate, catupiry e orégano",
+          "foto": "/fotos/padronizadas/pizza-catubresa.webp",
           "nome": "Catubresa",
           "disponivel": true
         },
         {
           "codigo": "17",
           "descricao": "Mussarela, banana, açúcar e canela",
+          "foto": "/fotos/padronizadas/pizza-banana.webp",
           "nome": "Banana",
           "disponivel": true
         },
         {
           "codigo": "18",
           "descricao": "Mussarela, doce de leite e coco ralado",
+          "foto": "/fotos/padronizadas/pizza-sonho.webp",
           "nome": "Sonho",
           "disponivel": true
         },
         {
           "codigo": "07",
           "descricao": "Mussarela, goiabada e creme de leite",
+          "foto": "/fotos/padronizadas/pizza-romeu-e-julieta.webp",
           "nome": "Romeu e Julieta",
           "disponivel": true
         }
@@ -146,84 +158,98 @@
         {
           "codigo": "15",
           "descricao": "Molho, mussarela, palmito, tomate, azeitonas, cebola e orégano",
+          "foto": "/fotos/padronizadas/pizza-palmito.webp",
           "nome": "Palmito",
           "disponivel": true
         },
         {
           "codigo": "20",
           "descricao": "Molho, mussarela, calabresa, ovo, milho, bacon, cebola e orégano",
+          "foto": "/fotos/padronizadas/pizza-toscana.webp",
           "nome": "Toscana",
           "disponivel": true
         },
         {
           "codigo": "21",
           "descricao": "Molho, mussarela, frango, milho, azeitonas, catupiry e orégano",
+          "foto": "/fotos/padronizadas/pizza-frango-com-catupiry.webp",
           "nome": "Frango com Catupiry",
           "disponivel": true
         },
         {
           "codigo": "22",
           "descricao": "Molho, mussarela, frango, azeitonas, milho, cheddar e orégano",
+          "foto": "/fotos/padronizadas/pizza-frango-com-cheddar.webp",
           "nome": "Frango com Cheddar",
           "disponivel": true
         },
         {
           "codigo": "23",
           "descricao": "Molho, mussarela, bacon, milho e orégano",
+          "foto": "/fotos/padronizadas/pizza-bacon.webp",
           "nome": "Bacon",
           "disponivel": true
         },
         {
           "codigo": "27",
           "descricao": "Molho, mussarela, atum, cebola e orégano",
+          "foto": "/fotos/padronizadas/pizza-atum.webp",
           "nome": "Atum",
           "disponivel": true
         },
         {
           "codigo": "10",
           "descricao": "Molho, mussarela, presunto, pimentão, cebola, ovo, tomate, azeitona e orégano",
+          "foto": "/fotos/padronizadas/pizza-portuguesa.webp",
           "nome": "Portuguesa",
           "disponivel": true
         },
         {
           "codigo": "25",
           "descricao": "Molho, mussarela, lombinho, azeitona, cheddar e orégano",
+          "foto": "/fotos/padronizadas/pizza-lombinho-especial.webp",
           "nome": "Lombinho Especial",
           "disponivel": true
         },
         {
           "codigo": "38",
           "descricao": "Molho, mussarela, palmito, tomate, pimentão, cebola, azeitonas, champignon e orégano",
+          "foto": "/fotos/padronizadas/pizza-vegetariana.webp",
           "nome": "Vegetariana",
           "disponivel": true
         },
         {
           "codigo": "31",
           "descricao": "Molho, mussarela, peperoni e orégano (levemente picante)",
+          "foto": "/fotos/padronizadas/pizza-peperoni.webp",
           "nome": "Peperoni",
           "disponivel": true
         },
         {
           "codigo": "13",
           "descricao": "Molho, mussarela, calabresa, milho, azeitonas, tomate, catupiry e orégano",
+          "foto": "/fotos/padronizadas/pizza-brasileira.webp",
           "nome": "Brasileira",
           "disponivel": true
         },
         {
           "codigo": "28",
           "descricao": "Mussarela, chocolate ao leite e chocolate branco",
+          "foto": "/fotos/padronizadas/pizza-chocoduo.webp",
           "nome": "Chocoduo",
           "disponivel": true
         },
         {
           "codigo": "30",
           "descricao": "Mussarela, chocolate e coco ralado",
+          "foto": "/fotos/padronizadas/pizza-prestigio.webp",
           "nome": "Prestígio",
           "disponivel": true
         },
         {
           "codigo": "32",
           "descricao": "Mussarela, banana e chocolate ao leite",
+          "foto": "/fotos/padronizadas/pizza-banana-com-chocolate.webp",
           "nome": "Banana com Chocolate",
           "disponivel": true
         }
@@ -236,96 +262,112 @@
         {
           "codigo": "26",
           "descricao": "Mussarela, tomate seco com rúcula ou manjericão e orégano",
+          "foto": "/fotos/padronizadas/pizza-tomate-seco.webp",
           "nome": "Tomate Seco",
           "disponivel": true
         },
         {
           "codigo": "47",
           "descricao": "Molho, mussarela, frango desfiado, calabresa, tomate, champignons, cebola, palmito, bacon, provolone e orégano",
+          "foto": "/fotos/padronizadas/pizza-a-moda.webp",
           "nome": "À Moda",
           "disponivel": true
         },
         {
           "codigo": "36",
           "descricao": "Molho, mussarela, calabresa, tomate, cebola, bacon, manjericão, pimenta calabresa e orégano",
+          "foto": "/fotos/padronizadas/pizza-mexicana.webp",
           "nome": "Mexicana",
           "disponivel": true
         },
         {
           "codigo": "39",
           "descricao": "Molho, mussarela, catupiry, cheddar, provolone, gorgonzola e orégano",
+          "foto": "/fotos/padronizadas/pizza-cinco-queijos.webp",
           "nome": "Cinco Queijos",
           "disponivel": true
         },
         {
           "codigo": "40",
           "descricao": "Molho, mussarela, bacon, champignons, palmito, cheddar, azeitonas e orégano",
+          "foto": "/fotos/padronizadas/pizza-bacon-especial.webp",
           "nome": "Bacon Especial",
           "disponivel": true
         },
         {
           "codigo": "35",
           "descricao": "Molho, mussarela, frango, bacon, orégano e cheddar ou catupiry",
+          "foto": "/fotos/padronizadas/pizza-frango-com-bacon.webp",
           "nome": "Frango com Bacon",
           "disponivel": true
         },
         {
           "codigo": "51",
           "descricao": "Molho, mussarela, frango desfiado, cream cheese, azeitonas e orégano",
+          "foto": "/fotos/padronizadas/pizza-frango-com-cream-cheese.webp",
           "nome": "Frango com Cream Cheese",
           "disponivel": true
         },
         {
           "codigo": "42",
           "descricao": "Molho, mussarela, carne de sol desfiada, tomate, cebola, catupiry e orégano",
+          "foto": "/fotos/padronizadas/pizza-carne-de-sol.webp",
           "nome": "Carne de Sol",
           "disponivel": true
         },
         {
           "codigo": "41",
           "descricao": "Molho, mussarela, peito de peru, champignons, bacon e rúcula ou manjericão",
+          "foto": "/fotos/padronizadas/pizza-romana.webp",
           "nome": "Romana",
           "disponivel": true
         },
         {
           "codigo": "43",
           "descricao": "Molho, mussarela, bacon, presunto, tomate, champignons e orégano",
+          "foto": "/fotos/padronizadas/pizza-paulistana.webp",
           "nome": "Paulistana",
           "disponivel": true
         },
         {
           "codigo": "44",
           "descricao": "Molho, mussarela, lombinho canadense, champignons, bacon, alho crocante, cebola e orégano",
+          "foto": "/fotos/padronizadas/pizza-nobre.webp",
           "nome": "Nobre",
           "disponivel": true
         },
         {
           "codigo": "45",
           "descricao": "Molho, mussarela, peito de peru, tomate, cebola, palmito, azeitona e orégano",
+          "foto": "/fotos/padronizadas/pizza-europeia.webp",
           "nome": "Europeia",
           "disponivel": true
         },
         {
           "codigo": "46",
           "descricao": "Molho, mussarela, calabresa, bacon, cebola, tomate, milho e orégano",
+          "foto": "/fotos/padronizadas/pizza-americana.webp",
           "nome": "Americana",
           "disponivel": true
         },
         {
           "codigo": "48",
           "descricao": "Molho, mussarela, peito de peru, palmito, bacon, catupiry e orégano",
+          "foto": "/fotos/padronizadas/pizza-delicia.webp",
           "nome": "Delícia",
           "disponivel": true
         },
         {
           "codigo": "50",
           "descricao": "Mussarela, chocolate ao leite e chocolate granulado",
+          "foto": "/fotos/padronizadas/pizza-brigadeiro.webp",
           "nome": "Brigadeiro",
           "disponivel": true
         },
         {
           "codigo": "34",
           "descricao": "Mussarela, chocolate e bombom sonho de valsa",
+          "foto": "/fotos/padronizadas/pizza-sonho-de-valsa.webp",
           "nome": "Sonho de Valsa",
           "disponivel": true
         }

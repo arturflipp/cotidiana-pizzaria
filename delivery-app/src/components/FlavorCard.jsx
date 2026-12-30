@@ -7,17 +7,15 @@ export default function FlavorCard({ flavor, onAddWhole, onStartHalf }) {
       className="group flex min-w-0 flex-col rounded-[1.5rem] bg-cheese p-3 text-center shadow-[0_8px_24px_rgba(17,17,17,0.06)] ring-1 ring-charcoal/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(17,17,17,0.12)] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:rounded-[1.75rem] sm:p-5"
     >
       <article className="flex h-full min-w-0 flex-col items-center">
-        <div className="w-full max-w-[9.5rem] overflow-hidden rounded-full bg-charcoal shadow-[0_10px_24px_rgba(17,17,17,0.14)] ring-1 ring-charcoal/10 sm:max-w-[11rem]">
-          <img
-            src={flavor.imagem}
-            alt={`Foto ilustrativa de pizza ${flavor.nome}`}
-            width="512"
-            height="512"
-            loading="lazy"
-            decoding="async"
-            className="aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-        </div>
+        <img
+          src={flavor.imagem}
+          alt={`Foto ilustrativa de pizza ${flavor.nome}`}
+          width="512"
+          height="512"
+          loading="lazy"
+          decoding="async"
+          className="aspect-square w-full max-w-[10.5rem] object-contain drop-shadow-[0_12px_14px_rgba(17,17,17,0.16)] transition duration-500 ease-out group-hover:scale-110 group-hover:rotate-[5deg] group-hover:drop-shadow-[0_22px_24px_rgba(17,17,17,0.22)] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 sm:max-w-[12.5rem]"
+        />
         <h4 className="mt-4 break-words text-balance font-display text-base font-extrabold leading-tight tracking-[-0.02em] text-tomato-deep sm:text-xl">
           {flavor.nome}
         </h4>

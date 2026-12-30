@@ -11,7 +11,7 @@ const normalizeText = (value) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 
-const categoryTabs = navCategories.filter((category) => category.kind !== 'filter')
+const categoryTabs = navCategories
 
 const inputClass =
   'min-h-11 w-full rounded-xl border-0 bg-cream px-3 py-2.5 text-sm text-charcoal ring-1 ring-charcoal/15 placeholder:text-secondary/70 focus:outline-none focus:ring-2 focus:ring-tomato'
@@ -359,7 +359,7 @@ export default function ComboBuilder({ combo, onClose, onConfirm }) {
                       src={flavor.imagem}
                       alt=""
                       loading="lazy"
-                      className="size-10 shrink-0 rounded-full object-cover sm:size-12"
+                      className="size-10 shrink-0 rounded-full object-contain sm:size-12"
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-display text-sm font-bold leading-tight text-charcoal">
